@@ -201,3 +201,21 @@ a.pt:hover{border-color:var(--ind2)}
 .more{justify-self:start;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ind2);font:700 1rem "Atkinson Hyperlegible",sans-serif;text-decoration:underline;cursor:pointer}
 @media(min-width:900px){.news .art2:first-child{grid-column:span 2}.news .art2:first-child img{aspect-ratio:21/9}}
 .admin2 textarea{min-height:120px}
+/* Dons */
+.donate{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--red);color:#141a3a;font-weight:700;text-decoration:none}
+.dons .wrap>.lead{max-width:70ch}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:28px 0}
+.pm{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;align-content:start}
+.pm .brand{display:block;padding:14px 22px;font:800 1.3rem "Baloo 2",sans-serif;color:#000}
+.pm.om .brand{background:#ff7900}.pm.mtn .brand{background:#ffcc00}
+.pm .in{padding:20px 22px 22px;display:grid;gap:10px}
+.pm .num{font:800 clamp(1.7rem,4vw,2.2rem)/1.1 "Baloo 2",sans-serif;letter-spacing:.02em}
+.pm .who{color:var(--soft)}
+.pm ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.pm ol a{font-weight:700}
+.cp{justify-self:start;min-height:44px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .95rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.pm.off .in p{margin:0;color:var(--soft)}
+.dnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.dnote>div{background:var(--panel);border-radius:22px;padding:22px}
+.dnote p{margin:0 0 .6em}
+.dnote .wa{margin-top:6px}

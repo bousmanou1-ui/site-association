@@ -72,7 +72,14 @@ window.GALERIE = [
 - Tant qu'une liste est vide, le site affiche un message « bientôt » à la place.
 - Demandez l'accord des personnes et des organisations avant de publier leur nom, leur photo ou leur logo.
 
-## 4. Mettre le site en ligne
+## 4. Dons par Orange Money et MTN Mobile Money
+
+Dans `config.js`, remplissez `dons_orange`, `dons_mtn` (les numéros) et `dons_orange_nom`, `dons_mtn_nom`
+(le nom que le donateur voit s'afficher avant de valider). Utilisez de préférence des numéros au nom de
+l'association. Le bouton « Envoyer sur WhatsApp » utilise le numéro `whatsapp`. Tant qu'un numéro est vide,
+la carte affiche « Numéro bientôt disponible ».
+
+## 5. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 

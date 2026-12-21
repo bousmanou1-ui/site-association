@@ -10,5 +10,12 @@ window.SITE = {
   telephone: "",
   whatsapp: "",
   courriel: "",
-  recepisse: ""
+  recepisse: "",
+
+  /* DONS : numéros Orange Money et MTN Mobile Money, de préférence au nom de l'association.
+     « nom » = le nom que le donateur voit s'afficher avant de valider. */
+  dons_orange: "",
+  dons_orange_nom: "",
+  dons_mtn: "",
+  dons_mtn_nom: ""
 };

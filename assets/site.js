@@ -5,6 +5,10 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ d_btn:'Donate',d_h:'Make a donation',d_l:'Your donation, however small, helps equip the workshops and train the first learners. It takes just a moment with Orange Money or MTN Mobile Money, from any phone.',
+ d_ah:'After your donation',d_a:'Send us the confirmation message for the transaction: we will thank you and send you an AFIPH receipt.',d_wa:'Send on WhatsApp',
+ d_sh:'Safe and secure',d_s:'Before confirming, check that the name displayed matches the one shown here. AFIPH will never ask for your PIN.',d_o:'For a bank transfer or a donation of equipment, <a href="#contact">contact us</a>.',
+ d_ad:'Donation numbers',d_ap:'Preferably use numbers registered in the association\'s name. The "displayed name" is what donors see before confirming.',d_om:'Orange Money number',d_omn:'Displayed name (Orange Money)',d_mt:'MTN Mobile Money number',d_mtn:'Displayed name (MTN)',d_wan:'WhatsApp for receipts',
  n10:'News',w_h:'News',w_l:'News from AFIPH: projects, training, meetings and partnerships.',w_e:'AFIPH\'s first news will be published here.',
  w_a:'Publish a news item',w_ft:'Title in French',w_et:'Title in English',w_d:'Date',w_p:'Photo (optional)',w_fx:'Text in French',w_ex:'Text in English',
  n8:'Team',n9:'Partners',
@@ -51,6 +55,14 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ dCopy:['Copier le numéro','Copy number'],dCopied:['Numéro copié','Number copied'],dSoon:['Numéro bientôt disponible.','Number coming soon.'],
+ dName:['Nom affiché : ','Displayed name: '],
+ dSteps:{om:[['Composez ','#150#',' sur votre téléphone Orange.'],['Choisissez le transfert d\'argent.'],['Entrez le numéro ci-dessus, puis le montant de votre don.'],['Vérifiez le nom affiché, puis validez avec votre code secret.']],
+  mtn:[['Composez ','*126#',' sur votre téléphone MTN.'],['Choisissez le transfert d\'argent.'],['Entrez le numéro ci-dessus, puis le montant de votre don.'],['Vérifiez le nom affiché, puis validez avec votre code secret.']]},
+ dStepsEn:{om:[['Dial ','#150#',' on your Orange phone.'],['Choose money transfer.'],['Enter the number above, then the amount of your donation.'],['Check the displayed name, then confirm with your PIN.']],
+  mtn:[['Dial ','*126#',' on your MTN phone.'],['Choose money transfer.'],['Enter the number above, then the amount of your donation.'],['Check the displayed name, then confirm with your PIN.']]},
+ dWaMsg:['Bonjour AFIPH, je viens de faire un don. Voici la confirmation :','Hello AFIPH, I have just made a donation. Here is the confirmation:'],
+ dSaved:['Numéros enregistrés.','Numbers saved.'],
  more:['Lire la suite','Read more'],less:['Réduire','Show less'],needTitle:['Indiquez un titre.','Please enter a title.'],
  ptype:{financier:['Partenaire financier','Funding partner'],technique:['Partenaire technique','Technical partner'],institutionnel:['Partenaire institutionnel','Institutional partner']},
  visit:['Voir le site de ','Visit the website of '],
@@ -238,6 +250,26 @@ document.getElementById('newsGrid').addEventListener('click',e=>{const b=e.targe
 /* ---------- Actualités : liste dans actualites/actualites.js ---------- */
 const NW=byDate((Array.isArray(window.ACTUALITES)?window.ACTUALITES:[]).filter(p=>p&&(p.titre||p.title)));
 redraws.push(()=>{$('newsGrid').innerHTML=NW.map(p=>newsHTML(p,p.photo?fileSrc('actualites',p.photo):'')).join('');$('newsEmpty').hidden=NW.length>0});
+
+/* ---------- Dons : Orange Money et MTN Mobile Money ---------- */
+let DON={};
+const waNum=v=>String(v||'').replace(/[^\d]/g,'');
+function renderDons(){
+ const card=(k,brand,num,nom)=>{
+  if(!String(num||'').trim())return `<div class="pm ${k} off"><span class="brand">${brand}</span><div class="in"><p>${esc(t(M.dSoon))}</p></div></div>`;
+  const steps=(L==='en'?M.dStepsEn:M.dSteps)[k].map(s=>s.length===3?`<li>${esc(s[0])}<a href="tel:${encodeURIComponent(s[1])}">${esc(s[1])}</a>${esc(s[2])}</li>`:`<li>${esc(s[0])}</li>`).join('');
+  return `<div class="pm ${k}"><span class="brand">${brand}</span><div class="in"><b class="num">${esc(num)}</b>${nom?`<span class="who">${esc(t(M.dName)+nom)}</span>`:''}<button type="button" class="cp" data-num="${esc(num)}">${esc(t(M.dCopy))}</button><ol>${steps}</ol></div></div>`;
+ };
+ $('payGrid').innerHTML=card('om','Orange Money',DON.om,DON.omNom)+card('mtn','MTN Mobile Money',DON.mtn,DON.mtnNom);
+ const w=waNum(DON.wa);$('dWa').hidden=!w;if(w)$('dWa').href='https://wa.me/'+w+'?text='+encodeURIComponent(t(M.dWaMsg));
+}
+redraws.push(renderDons);
+$('payGrid').addEventListener('click',async e=>{
+ const b=e.target.closest('.cp');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.num.replace(/\s/g,''));b.textContent=t(M.dCopied);setTimeout(()=>{b.textContent=t(M.dCopy)},2500)}catch(_){b.textContent=b.dataset.num}
+});
+
+DON={om:C.dons_orange,omNom:C.dons_orange_nom,mtn:C.dons_mtn,mtnNom:C.dons_mtn_nom,wa:C.whatsapp};
 
 /* Langue de départ */
 let start='fr';
