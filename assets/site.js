@@ -6,9 +6,9 @@ const $=id=>document.getElementById(id);
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
  skip:'Skip to content',
- draft:'Working version: name, address and contacts are to be filled in before going live.',
+ draft:'Working version: address and contacts are to be filled in before going live.',
  k_wa:'Message us on WhatsApp',q_h:'The message opens in your email app, ready to send.',
- name:'Our association',navl:'Main menu',langl:'Language',fsl:'Text size',fs1:'Normal text',fs2:'Large text',fs3:'Very large text',
+ name:'AFIPH',navl:'Main menu',langl:'Language',fsl:'Text size',fs1:'Normal text',fs2:'Large text',fs3:'Very large text',
  n1:'Mission',n2:'Who we serve',n3:'Programmes',n4:'The centre',n5:'Photos',n6:'Support us',n7:'Contact',
  tag:'Non-profit association · Cameroon',
  h1:'A trade, an income, a place for everyone',
@@ -23,7 +23,7 @@ const EN={
  f4t:'Non-profit',f4:'All resources go to training and inclusion activities.',
  m_h:'Our mission: independence through training',
  m_l:'In Cameroon, many people with disabilities have no training and no income, for lack of suitable places. We want to change that, with them and with their families.',
- m_p:'Our association works for the vocational training, apprenticeship and socio-economic inclusion of people with disabilities. It is preparing a vocational training centre adapted to each disability, and it promotes inclusive education for children with disabilities or in vulnerable situations.',
+ m_p:'AFIPH works for the vocational training, apprenticeship and socio-economic inclusion of people with disabilities. It is preparing a vocational training centre adapted to each disability, and it promotes inclusive education for children with disabilities or in vulnerable situations.',
  p_h:'The people we support',
  s_h:'Our programmes, from training to work',s_l:'A complete pathway, which each person follows at their own pace.',
  c_h:'The vocational training centre',
@@ -35,16 +35,16 @@ const EN={
  a_h:'Publish photos',a_p:'For people allowed to edit the site. Photos are resized automatically so they load fast, even on a phone.',
  a_f:'Photos (one or more)',a_c:'Type',o_for:'Training',o_ate:'Workshop',a_fr:'Caption in French',a_en:'Caption in English',a_go:'Publish',e_s:'Save',
  boxl:'Enlarged photo',prev:'Previous photo',next:'Next photo',close:'Close',
- h_h:'Support us',h_p:'Our association is young: every contribution helps launch the first training courses.',
+ h_h:'Support us',h_p:'AFIPH is young: every contribution helps launch the first training courses.',
  k_h:'Contact us',k_p:'A question, a partnership idea, someone to refer to us? Write to us.',
  k_a:'Address',k_t:'Phone and WhatsApp',k_m:'Email',k_r:'Registration receipt',k_rv:'Number to be filled in, prefecture to be filled in',todo:'To be filled in',
  q_n:'Your name',q_t:'Phone or email',q_o:'You are',q_o1:'A person with a disability or a relative',q_o2:'A donor or a partner',q_o3:'A company that is hiring',q_o4:'A volunteer',q_o5:'Other',q_m:'Your message',q_s:'Send message',
- ft:'Non-profit association governed by Law No. 90/053 of 19 December 1990 (Cameroon).'
+ ft:'Association for the Training and Inclusion of People with Disabilities. Non-profit association governed by Law No. 90/053 of 19 December 1990 (Cameroon).'
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
  fill:['Merci de remplir ce champ : ','Please fill in this field: '],
- title:['Notre association','Our association'],
+ title:['AFIPH','AFIPH'],
  cat:{formation:['Formation','Training'],atelier:['Atelier','Workshop']},
  open:['Agrandir la photo','Enlarge photo'],
  none:['Aucune photo dans cette catégorie pour l\'instant.','No photos in this category yet.'],
@@ -61,11 +61,11 @@ document.querySelectorAll('[data-tl]').forEach(e=>FR.set(e,e.getAttribute('aria-
 
 /* ---------- Contenus en listes ---------- */
 const ico={
- ear:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M24 40c0-10-6-12-6-20a14 14 0 0 1 28 0c0 8-8 10-8 18a6 6 0 0 1-10 4" fill="none" stroke="#1d2f7a" stroke-width="4" stroke-linecap="round"/><path d="M12 52 52 12" stroke="#e8462a" stroke-width="5" stroke-linecap="round"/></svg>',
- eye:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M10 32s8-12 22-12 22 12 22 12-8 12-22 12-22-12-22-12z" fill="#fff" stroke="#1d2f7a" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#1d2f7a"/><path d="M12 52 52 12" stroke="#e8462a" stroke-width="5" stroke-linecap="round"/></svg>',
+ ear:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M24 40c0-10-6-12-6-20a14 14 0 0 1 28 0c0 8-8 10-8 18a6 6 0 0 1-10 4" fill="none" stroke="#1d2f7a" stroke-width="4" stroke-linecap="round"/><path d="M12 52 52 12" stroke="#f39a1e" stroke-width="5" stroke-linecap="round"/></svg>',
+ eye:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M10 32s8-12 22-12 22 12 22 12-8 12-22 12-22-12-22-12z" fill="#fff" stroke="#1d2f7a" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#1d2f7a"/><path d="M12 52 52 12" stroke="#f39a1e" stroke-width="5" stroke-linecap="round"/></svg>',
  dots:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><rect x="18" y="12" width="28" height="40" rx="5" fill="#fff" stroke="#1d2f7a" stroke-width="3"/><g fill="#1d2f7a"><circle cx="27" cy="22" r="3"/><circle cx="37" cy="22" r="3"/><circle cx="27" cy="32" r="3"/><circle cx="37" cy="42" r="3"/><circle cx="27" cy="42" r="3"/></g></svg>',
  chair:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><circle cx="30" cy="13" r="5" fill="#1d2f7a"/><path d="M28 21v16h14l5 11" fill="none" stroke="#1d2f7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30a12 12 0 1 0 18 12" fill="none" stroke="#1d2f7a" stroke-width="4" stroke-linecap="round"/></svg>',
- child:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M12 44 32 34l20 10-20 10z" fill="#2c46b8"/><circle cx="32" cy="16" r="6" fill="#1d2f7a"/><path d="M24 34c0-6 4-10 8-10s8 4 8 10" fill="#e8462a"/></svg>'
+ child:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e4ebff"/><path d="M12 44 32 34l20 10-20 10z" fill="#2c46b8"/><circle cx="32" cy="16" r="6" fill="#1d2f7a"/><path d="M24 34c0-6 4-10 8-10s8 4 8 10" fill="#f39a1e"/></svg>'
 };
 const publics=[
  ['ear',['Personnes sourdes et malentendantes','Deaf and hard of hearing people'],['Formation en langue des signes, avec interprètes et supports visuels.','Training in sign language, with interpreters and visual materials.']],

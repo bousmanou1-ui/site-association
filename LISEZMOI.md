@@ -13,7 +13,8 @@ pas de logiciel à installer. Il est en français et en anglais, et se lit sur t
 | `index.html` | Les textes du site en français | Seulement pour changer un texte |
 | `assets/site.js` | Les textes anglais et le fonctionnement | Seulement pour changer un texte anglais |
 | `assets/style.css` | Couleurs et mise en page | Non |
-| `favicon.svg`, `partage.png` | Icône de l'onglet, image affichée quand on partage le lien | Non |
+| `favicon.png`, `partage.png`, `assets/afiph-embleme.png` | Icône de l'onglet, image de partage, emblème de l'en-tête | Non |
+| `logo/` | Le logo de l'AFIPH (complet, emblème seul, original) | Non |
 
 Pour modifier un fichier, ouvrez-le avec un éditeur de texte (Bloc-notes, ou le gestionnaire de fichiers de
 l'hébergeur), jamais avec Word.

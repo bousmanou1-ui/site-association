@@ -5,7 +5,7 @@
   WhatsApp : le numéro avec l'indicatif du pays, par exemple "+237 6XX XX XX XX".
 */
 window.SITE = {
-  nom: "",
+  nom: "AFIPH",
   adresse: "",
   telephone: "",
   whatsapp: "",

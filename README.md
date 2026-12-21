@@ -1,6 +1,6 @@
-# Site de l'association
+# Site de l'AFIPH
 
-Site bilingue français-anglais de l'association : formation professionnelle et insertion des personnes handicapées au Cameroun.
+Site bilingue français-anglais de l'AFIPH (Association pour la formation et l'insertion des personnes handicapées) : formation professionnelle et insertion des personnes handicapées au Cameroun.
 
 En ligne : https://bousmanou1-ui.github.io/site-association/
 
