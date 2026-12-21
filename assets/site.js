@@ -5,6 +5,12 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n8:'Team',n9:'Partners',
+ t_h:'Our team',t_l:'The members of the board and the people who keep AFIPH going day to day.',t_e:'Our team will be introduced here soon.',
+ t_a:'Add a person',t_n:'Full name',t_rf:'Role in French',t_re:'Role in English',t_o:'Display order',t_p:'Photo (optional)',
+ r_h:'Our partners',r_l:'The organisations that support AFIPH, financially, technically or through their commitment.',r_e:'Your organisation can be among the first to support AFIPH.',r_cta:'Become a partner',
+ r_a:'Add a partner',r_n:'Organisation name',r_w:'Website (optional)',r_t:'Type of partnership',r_lg:'Logo (optional)',o_fin:'Funding partner',o_tec:'Technical partner',o_ins:'Institutional partner',
+ a_add:'Add',a_cancel:'Cancel',
  skip:'Skip to content',
  draft:'Working version: address and contacts are to be filled in before going live.',
  k_wa:'Message us on WhatsApp',q_h:'The message opens in your email app, ready to send.',
@@ -43,6 +49,10 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ ptype:{financier:['Partenaire financier','Funding partner'],technique:['Partenaire technique','Technical partner'],institutionnel:['Partenaire institutionnel','Institutional partner']},
+ visit:['Voir le site de ','Visit the website of '],
+ add:['Ajouter','Add'],saveEdit:['Enregistrer les modifications','Save changes'],
+ needName:['Indiquez le nom.','Please enter the name.'],saving:['Enregistrement…','Saving…'],savedOk:['Enregistré.','Saved.'],
  fill:['Merci de remplir ce champ : ','Please fill in this field: '],
  title:['AFIPH','AFIPH'],
  cat:{formation:['Formation','Training'],atelier:['Atelier','Workshop']},
@@ -54,6 +64,7 @@ const M={
  noMail:['Le formulaire n\'est pas encore relié à une adresse. Merci de nous appeler en attendant.','The form is not yet linked to an address. Please call us in the meantime.']
 };
 let L='fr';
+const redraws=[];
 const t=v=>typeof v==='function'?v:v[L==='en'?1:0];
 const FR=new Map();
 document.querySelectorAll('[data-t]').forEach(e=>FR.set(e,e.innerHTML));
@@ -111,7 +122,7 @@ const setLang=l=>{
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L==='en'?EN[e.dataset.t]:FR.get(e);if(v!=null)e.innerHTML=v});
  document.querySelectorAll('[data-tl]').forEach(e=>{const v=L==='en'?EN[e.dataset.tl]:FR.get(e);if(v!=null)e.setAttribute('aria-label',v)});
  langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)));
- renderLists();renderGal();applyConfig();
+ renderLists();renderGal();redraws.forEach(f=>f());applyConfig();
  try{localStorage.setItem('lang',L)}catch(e){}
 };
 langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -184,6 +195,31 @@ form.addEventListener('submit',e=>{
   window.open('https://wa.me/'+digits(C.whatsapp)+'?text='+encodeURIComponent(body),'_blank','noopener');
   msg.textContent=t(M.waOpen);
  }else msg.textContent=t(M.noMail);
+});
+
+
+/* ---------- Équipe et partenaires : affichage ---------- */
+const initials=n=>String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
+const memHTML=(p,i,img,ed)=>{
+ const role=(L==='en'?(p.en||p.fr):(p.fr||p.en))||'';
+ const av=img?`<img class="av" src="${esc(img)}" alt="">`:`<span class="av c${i%3}" aria-hidden="true">${esc(initials(p.nom))}</span>`;
+ return `<div class="mem">${av}<b>${esc(p.nom)}</b>${role?`<span>${esc(role)}</span>`:''}${ed||''}</div>`;
+};
+const ptHTML=(p,img,ed)=>{
+ const ty=M.ptype[p.type]?t(M.ptype[p.type]):'';
+ const inner=`${img?`<img src="${esc(img)}" alt="">`:''}<span class="pn">${esc(p.nom)}</span>${ty?`<span class="ty">${esc(ty)}</span>`:''}`;
+ const tile=/^https:\/\//i.test(p.url||'')?`<a class="pt" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(t(M.visit)+p.nom)}">${inner}</a>`:`<div class="pt">${inner}</div>`;
+ return ed?`<div>${tile}${ed}</div>`:tile;
+};
+const byOrder=a=>a.sort((x,y)=>((+x.ordre||99)-(+y.ordre||99))||((x.at||0)-(y.at||0)));
+
+/* ---------- Équipe et partenaires : listes dans equipe/equipe.js et partenaires/partenaires.js ---------- */
+const fileSrc=(dir,f)=>/^https:\/\//.test(f)?f:dir+'/'+String(f).split('/').map(encodeURIComponent).join('/');
+const EQ=byOrder((Array.isArray(window.EQUIPE)?window.EQUIPE:[]).filter(p=>p&&p.nom));
+const PA=(Array.isArray(window.PARTENAIRES)?window.PARTENAIRES:[]).filter(p=>p&&p.nom);
+redraws.push(()=>{
+ $('teamGrid').innerHTML=EQ.map((p,i)=>memHTML(p,i,p.photo?fileSrc('equipe',p.photo):'')).join('');$('teamEmpty').hidden=EQ.length>0;
+ $('partGrid').innerHTML=PA.map(p=>ptHTML(p,p.logo?fileSrc('partenaires',p.logo):'')).join('');$('partEmpty').hidden=PA.length>0;
 });
 
 /* Langue de départ */

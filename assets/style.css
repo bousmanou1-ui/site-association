@@ -161,3 +161,29 @@ footer{background:var(--deep);color:#c9d1f5;font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 footer a{color:var(--redsoft)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Équipe et partenaires */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;margin-top:28px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start}
+.av{width:104px;height:104px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:800 2rem "Baloo 2",sans-serif;color:#fff;margin-bottom:8px}
+.av.c0{background:var(--ind2)}.av.c1{background:var(--red);color:#141a3a}.av.c2{background:var(--teal)}
+.mem b{font-size:1.1rem;line-height:1.25}.mem>span:not(.av){color:var(--soft)}
+.partners{background:var(--panel)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin:28px 0}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;color:var(--ink);text-decoration:none;min-height:150px}
+a.pt:hover{border-color:var(--ind2)}
+.pt img{height:72px;width:100%;object-fit:contain}
+.pt .pn{font:800 1.15rem/1.2 "Baloo 2",sans-serif}
+.pt .ty{font-size:.88rem;color:var(--soft)}
+.empty2{background:var(--panel);border:2px dashed var(--line);border-radius:22px;padding:28px;text-align:center;color:var(--soft);margin:24px 0}
+.partners .empty2{background:var(--card)}
+.empty2 p{margin:0 auto}
+.admin2{margin-top:28px;background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.partners .admin2{background:var(--card)}
+.admin2 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:14px}
+.go2{min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--ind);color:#fff;font:700 1.05rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.go2:disabled{opacity:.6;cursor:wait}
+.ghost{min-height:50px;padding:10px 22px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer;margin-left:8px}
+.ed2{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.ed2 button{min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .95rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.ed2 button.warn{background:var(--red);border-color:var(--red);color:#141a3a}
+.tmsg{font-weight:700;margin:12px 0 0}

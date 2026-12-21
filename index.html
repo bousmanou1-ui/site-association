@@ -28,7 +28,7 @@
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
   <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#galerie" data-t="n5">Photos</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#contact" data-t="n7">Contact</a>
+   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#galerie" data-t="n5">Photos</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#contact" data-t="n7">Contact</a>
   </nav>
   <div class="tools">
    <div class="tools" role="group" data-tl="langl" aria-label="Langue">
@@ -197,6 +197,25 @@
  </div>
 </section>
 
+<section class="band" id="equipe">
+ <div class="wrap">
+  <h2 data-t="t_h">Notre équipe</h2>
+  <p class="lead" data-t="t_l">Les membres du bureau et les personnes qui font vivre l'AFIPH au quotidien.</p>
+  <div class="team" id="teamGrid"></div>
+  <div class="empty2" id="teamEmpty"><p data-t="t_e">La présentation de notre équipe arrive bientôt.</p></div>
+ </div>
+</section>
+
+<section class="band partners" id="partenaires">
+ <div class="wrap">
+  <h2 data-t="r_h">Nos partenaires</h2>
+  <p class="lead" data-t="r_l">Les organisations qui soutiennent l'AFIPH, financièrement, techniquement ou par leur engagement.</p>
+  <div class="plist" id="partGrid"></div>
+  <div class="empty2" id="partEmpty"><p data-t="r_e">Votre organisation peut être parmi les premières à soutenir l'AFIPH.</p></div>
+  <a class="btn main" href="#contact" data-t="r_cta">Devenir partenaire</a>
+ </div>
+</section>
+
 <section class="band help" id="soutenir">
  <div class="wrap">
   <h2 data-t="h_h">Nous soutenir</h2>
@@ -253,12 +272,14 @@
 <footer class="band">
  <div class="wrap">
   <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif régie par la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#contact" data-t="n7">Contact</a></div>
+  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#contact" data-t="n7">Contact</a></div>
  </div>
 </footer>
 
 <script src="config.js"></script>
 <script src="photos/galerie.js"></script>
+<script src="equipe/equipe.js"></script>
+<script src="partenaires/partenaires.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

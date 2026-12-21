@@ -60,7 +60,16 @@ window.GALERIE = [
   un guillemet manque.
 - **Droit à l'image :** gardez l'accord écrit des personnes photographiées, et des parents pour les enfants.
 
-## 3. Mettre le site en ligne
+## 3. Présenter l'équipe et les partenaires
+
+- **Équipe :** mettez les photos dans le dossier `equipe` (facultatif : sans photo, les initiales s'affichent),
+  puis ajoutez une ligne par personne dans `equipe/equipe.js`, sur le modèle indiqué en haut du fichier.
+- **Partenaires :** mettez les logos dans le dossier `partenaires`, puis ajoutez une ligne par partenaire dans
+  `partenaires/partenaires.js`. Le type vaut `"financier"`, `"technique"` ou `"institutionnel"`.
+- Tant qu'une liste est vide, le site affiche un message « bientôt » à la place.
+- Demandez l'accord des personnes et des organisations avant de publier leur nom, leur photo ou leur logo.
+
+## 4. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 
