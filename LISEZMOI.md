@@ -1,0 +1,104 @@
+# Site Internet de l'association : mode d'emploi
+
+Ce dossier est le site complet. Il fonctionne chez n'importe quel hébergeur web : pas de base de données,
+pas de logiciel à installer. Il est en français et en anglais, et se lit sur téléphone comme sur ordinateur.
+
+## Ce que contient le dossier
+
+| Fichier | À quoi il sert | À modifier ? |
+| --- | --- | --- |
+| `config.js` | Nom, adresse, téléphone, WhatsApp, courriel, récépissé | **Oui, avant la mise en ligne** |
+| `photos/galerie.js` | La liste des photos de la galerie | Oui, à chaque nouvelle photo |
+| `photos/` | Les photos elles-mêmes | Oui |
+| `index.html` | Les textes du site en français | Seulement pour changer un texte |
+| `assets/site.js` | Les textes anglais et le fonctionnement | Seulement pour changer un texte anglais |
+| `assets/style.css` | Couleurs et mise en page | Non |
+| `favicon.svg`, `partage.png` | Icône de l'onglet, image affichée quand on partage le lien | Non |
+
+Pour modifier un fichier, ouvrez-le avec un éditeur de texte (Bloc-notes, ou le gestionnaire de fichiers de
+l'hébergeur), jamais avec Word.
+
+## 1. Remplir les coordonnées (`config.js`)
+
+Remplacez le texte entre guillemets, par exemple :
+
+```js
+window.SITE = {
+  nom: "Nom de l'association",
+  adresse: "Quartier, ville, Cameroun",
+  telephone: "+237 6XX XX XX XX",
+  whatsapp: "+237 6XX XX XX XX",
+  courriel: "contact@votre-domaine.org",
+  recepisse: "N° ... du ..., préfecture de ..."
+};
+```
+
+- Tant que le nom, l'adresse, le téléphone et le courriel ne sont pas tous remplis, un bandeau
+  « Version de travail » reste affiché en haut du site.
+- Avec un numéro WhatsApp, un bouton vert « Écrire sur WhatsApp » apparaît dans la partie Contact.
+- **Formulaire de contact :** il ouvre la messagerie du visiteur avec le message déjà rédigé, adressé au
+  `courriel` indiqué. Sans courriel, il ouvre WhatsApp. Il ne passe par aucun service extérieur.
+
+## 2. Ajouter des photos de formations et d'ateliers
+
+1. Réduisez la photo : 1600 pixels de large au plus, moins de 500 Ko. Sur téléphone, une application
+   comme « Photo & Picture Resizer » le fait ; sur ordinateur, le logiciel Photos ou Paint.
+2. Donnez-lui un nom simple, sans accent ni espace : `couture-janvier-2027.jpg`.
+3. Mettez-la dans le dossier `photos`.
+4. Dans `photos/galerie.js`, ajoutez une ligne entre les crochets, **les plus récentes en haut** :
+
+```js
+window.GALERIE = [
+  { fichier: "couture-janvier-2027.jpg", type: "formation", fr: "Cours de couture", en: "Sewing class" },
+  { fichier: "atelier-menuiserie.jpg", type: "atelier", fr: "Atelier de menuiserie", en: "Carpentry workshop" },
+];
+```
+
+- `type` vaut `"formation"` ou `"atelier"` : cela sert aux filtres de la galerie.
+- Chaque ligne finit par une virgule. Si la galerie reste vide après une modification, une virgule ou
+  un guillemet manque.
+- **Droit à l'image :** gardez l'accord écrit des personnes photographiées, et des parents pour les enfants.
+
+## 3. Mettre le site en ligne
+
+Choisissez **une** de ces solutions.
+
+### A. Netlify Drop : gratuit, en 2 minutes, depuis un ordinateur
+
+1. Allez sur `https://app.netlify.com/drop` et créez un compte gratuit.
+2. Faites glisser le dossier `site-association` entier dans la page.
+3. Le site est en ligne à une adresse du type `nom-au-hasard.netlify.app`, que vous pouvez renommer.
+   Pour une mise à jour, refaites glisser le dossier dans la page du site (onglet « Deploys »).
+
+### B. GitHub Pages : gratuit, mises à jour possibles depuis un téléphone
+
+1. Créez un dépôt GitHub (par exemple `site-association`) et envoyez-y le **contenu** du dossier.
+2. Dans le dépôt : Settings › Pages › « Deploy from a branch » › branche `main`, dossier `/ (root)`.
+3. Le site est en ligne à `https://votre-compte.github.io/site-association/`.
+   Pour ajouter une photo : « Add file › Upload files » dans le dossier `photos`, puis modifiez
+   `photos/galerie.js` avec le crayon.
+
+### C. Hébergeur payant avec votre propre nom de domaine
+
+Un nom comme `votre-association.org` ou `.cm` inspire plus confiance aux bailleurs. Chez un hébergeur
+mutualisé (offre avec « cPanel » ou « gestionnaire de fichiers ») :
+
+1. Achetez le nom de domaine et l'hébergement le plus simple : ce site est tout petit.
+2. Ouvrez le gestionnaire de fichiers, entrez dans le dossier `public_html` (ou `www`).
+3. Envoyez-y le **contenu** du dossier (`index.html` doit être directement dans `public_html`).
+4. Activez le certificat HTTPS gratuit (souvent appelé « SSL » ou « Let's Encrypt »).
+
+Netlify et GitHub Pages acceptent aussi un nom de domaine acheté ailleurs.
+
+### Après la mise en ligne
+
+- Si l'adresse du site change (nom de domaine), modifiez dans `index.html` l'adresse de l'image de partage, par exemple
+  `content="https://votre-association.org/partage.png"` : l'image s'affichera alors quand le lien est
+  partagé sur WhatsApp ou Facebook.
+- Ouvrez le site sur un téléphone, touchez **EN**, puis **A++**, et envoyez-vous un message avec le
+  formulaire pour vérifier que tout marche.
+
+## Essayer le site sans Internet
+
+Double-cliquez sur `index.html` : il s'ouvre dans le navigateur, galerie comprise.
+Seule la police d'écriture vient d'Internet ; sans connexion, une police proche la remplace.

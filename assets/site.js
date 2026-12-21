@@ -1,0 +1,193 @@
+/* Site de l'association : langue, taille du texte, galerie et formulaire */
+(()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- Textes anglais (le français est dans le HTML) ---------- */
+const EN={
+ skip:'Skip to content',
+ draft:'Working version: name, address and contacts are to be filled in before going live.',
+ k_wa:'Message us on WhatsApp',q_h:'The message opens in your email app, ready to send.',
+ name:'Our association',navl:'Main menu',langl:'Language',fsl:'Text size',fs1:'Normal text',fs2:'Large text',fs3:'Very large text',
+ n1:'Mission',n2:'Who we serve',n3:'Programmes',n4:'The centre',n5:'Photos',n6:'Support us',n7:'Contact',
+ tag:'Non-profit association · Cameroon',
+ h1:'A trade, an income, a place for everyone',
+ intro:'We train people who are deaf, hard of hearing, blind, visually impaired or with reduced mobility and support them into work, and we act so that children with disabilities or in vulnerable situations go to school alongside other children.',
+ b1:'Support our work',b2:'See our training in pictures',
+ artl:'Illustration: a sunny training workshop where a wheelchair user, a person with a white cane and two people talking in sign language are learning.',
+ sign:'TRAINING CENTRE',
+ factsl:'The association at a glance',
+ f1t:'Law No. 90/053',f1:'Association declared under Cameroon\'s law on freedom of association.',
+ f2t:'5 groups',f2:'Deaf, hard of hearing, blind, visually impaired people and people with reduced mobility.',
+ f3t:'MINEFOP centre',f3:'A vocational training centre, in preparation, with an approval application.',
+ f4t:'Non-profit',f4:'All resources go to training and inclusion activities.',
+ m_h:'Our mission: independence through training',
+ m_l:'In Cameroon, many people with disabilities have no training and no income, for lack of suitable places. We want to change that, with them and with their families.',
+ m_p:'Our association works for the vocational training, apprenticeship and socio-economic inclusion of people with disabilities. It is preparing a vocational training centre adapted to each disability, and it promotes inclusive education for children with disabilities or in vulnerable situations.',
+ p_h:'The people we support',
+ s_h:'Our programmes, from training to work',s_l:'A complete pathway, which each person follows at their own pace.',
+ c_h:'The vocational training centre',
+ c_p:'We are preparing to open a centre approved by the Ministry of Employment and Vocational Training (MINEFOP). Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
+ c_f:'Planned trades',c_n:'Example trades, to be set according to local market needs and the approval.',c_r:'Where are we now?',
+ g_h:'Our training and workshops in pictures',g_l:'Learners at work, workshops and training sessions of the association.',
+ g_fl:'Filter photos',g_all:'All',g_for:'Training',g_ate:'Workshops',
+ g_e:'The first photos of our training sessions and workshops are coming soon.',
+ a_h:'Publish photos',a_p:'For people allowed to edit the site. Photos are resized automatically so they load fast, even on a phone.',
+ a_f:'Photos (one or more)',a_c:'Type',o_for:'Training',o_ate:'Workshop',a_fr:'Caption in French',a_en:'Caption in English',a_go:'Publish',e_s:'Save',
+ boxl:'Enlarged photo',prev:'Previous photo',next:'Next photo',close:'Close',
+ h_h:'Support us',h_p:'Our association is young: every contribution helps launch the first training courses.',
+ k_h:'Contact us',k_p:'A question, a partnership idea, someone to refer to us? Write to us.',
+ k_a:'Address',k_t:'Phone and WhatsApp',k_m:'Email',k_r:'Registration receipt',k_rv:'Number to be filled in, prefecture to be filled in',todo:'To be filled in',
+ q_n:'Your name',q_t:'Phone or email',q_o:'You are',q_o1:'A person with a disability or a relative',q_o2:'A donor or a partner',q_o3:'A company that is hiring',q_o4:'A volunteer',q_o5:'Other',q_m:'Your message',q_s:'Send message',
+ ft:'Non-profit association governed by Law No. 90/053 of 19 December 1990 (Cameroon).'
+};
+/* Messages produits par le script, dans les deux langues */
+const M={
+ fill:['Merci de remplir ce champ : ','Please fill in this field: '],
+ title:['Notre association','Our association'],
+ cat:{formation:['Formation','Training'],atelier:['Atelier','Workshop']},
+ open:['Agrandir la photo','Enlarge photo'],
+ none:['Aucune photo dans cette catégorie pour l\'instant.','No photos in this category yet.'],
+ subj:['Message depuis le site','Message from the website'],
+ mailOpen:['Votre messagerie s\'ouvre avec le message prêt : il ne reste qu\'à l\'envoyer. Si rien ne s\'ouvre, écrivez directement à ','Your email app opens with the message ready: just send it. If nothing opens, write directly to '],
+ waOpen:['WhatsApp s\'ouvre avec votre message prêt : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your message ready: just send it.'],
+ noMail:['Le formulaire n\'est pas encore relié à une adresse. Merci de nous appeler en attendant.','The form is not yet linked to an address. Please call us in the meantime.']
+};
+let L='fr';
+const t=v=>typeof v==='function'?v:v[L==='en'?1:0];
+const FR=new Map();
+document.querySelectorAll('[data-t]').forEach(e=>FR.set(e,e.innerHTML));
+document.querySelectorAll('[data-tl]').forEach(e=>FR.set(e,e.getAttribute('aria-label')));
+
+/* ---------- Contenus en listes ---------- */
+const ico={
+ ear:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffcc29"/><path d="M24 40c0-10-6-12-6-20a14 14 0 0 1 28 0c0 8-8 10-8 18a6 6 0 0 1-10 4" fill="none" stroke="#14181f" stroke-width="4" stroke-linecap="round"/><path d="M12 52 52 12" stroke="#d93a2b" stroke-width="5" stroke-linecap="round"/></svg>',
+ eye:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffcc29"/><path d="M10 32s8-12 22-12 22 12 22 12-8 12-22 12-22-12-22-12z" fill="#fff" stroke="#14181f" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#14181f"/><path d="M12 52 52 12" stroke="#d93a2b" stroke-width="5" stroke-linecap="round"/></svg>',
+ dots:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffcc29"/><rect x="18" y="12" width="28" height="40" rx="5" fill="#fff" stroke="#14181f" stroke-width="3"/><g fill="#14181f"><circle cx="27" cy="22" r="3"/><circle cx="37" cy="22" r="3"/><circle cx="27" cy="32" r="3"/><circle cx="37" cy="42" r="3"/><circle cx="27" cy="42" r="3"/></g></svg>',
+ chair:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffcc29"/><circle cx="30" cy="13" r="5" fill="#14181f"/><path d="M28 21v16h14l5 11" fill="none" stroke="#14181f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30a12 12 0 1 0 18 12" fill="none" stroke="#14181f" stroke-width="4" stroke-linecap="round"/></svg>',
+ child:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffcc29"/><path d="M12 44 32 34l20 10-20 10z" fill="#2f6fc4"/><circle cx="32" cy="16" r="6" fill="#14181f"/><path d="M24 34c0-6 4-10 8-10s8 4 8 10" fill="#d93a2b"/></svg>'
+};
+const publics=[
+ ['ear',['Personnes sourdes et malentendantes','Deaf and hard of hearing people'],['Formation en langue des signes, avec interprètes et supports visuels.','Training in sign language, with interpreters and visual materials.']],
+ ['dots',['Personnes aveugles','Blind people'],['Cours oraux, supports en braille et apprentissage des outils adaptés.','Spoken lessons, braille materials and training in assistive tools.']],
+ ['eye',['Personnes malvoyantes','Visually impaired people'],['Gros caractères, contrastes forts, loupes et logiciels d\'agrandissement.','Large print, strong contrast, magnifiers and screen magnification software.']],
+ ['chair',['Personnes à mobilité réduite','People with reduced mobility'],['Locaux de plain-pied, rampes, postes de travail réglables et sanitaires accessibles.','Step-free premises, ramps, adjustable workstations and accessible toilets.']],
+ ['child',['Enfants handicapés ou vulnérables','Children with disabilities or in vulnerable situations'],['Accompagnement des familles et des écoles pour une scolarité inclusive.','Support for families and schools towards inclusive schooling.']]
+];
+const steps=[
+ [['Accueil et orientation','Welcome and guidance'],['Un entretien pour connaître la personne, son handicap, ses envies et ses capacités, puis le choix d\'un métier.','An interview to get to know the person, their disability, their wishes and abilities, then the choice of a trade.']],
+ [['Formation professionnelle','Vocational training'],['Des formations pratiques aux métiers, avec des méthodes et du matériel adaptés à chaque handicap.','Hands-on training in trades, with methods and equipment adapted to each disability.']],
+ [['Apprentissage en entreprise','Apprenticeship in the workplace'],['Des stages et de l\'apprentissage chez des artisans et des entreprises partenaires.','Internships and apprenticeships with partner craftspeople and companies.']],
+ [['Insertion socio-économique','Socio-economic inclusion'],['Aide à la recherche d\'emploi, à la création d\'activité génératrice de revenus et suivi après la formation.','Help with finding a job or starting an income-generating activity, and follow-up after training.']],
+ [['Éducation inclusive','Inclusive education'],['Sensibilisation des familles et des enseignants, et soutien à la scolarisation des enfants handicapés ou vulnérables.','Awareness-raising for families and teachers, and support for the schooling of children with disabilities or in vulnerable situations.']]
+];
+const trades=[['Couture et stylisme','Tailoring and fashion'],['Coiffure et esthétique','Hairdressing and beauty'],['Informatique et bureautique','IT and office skills'],['Menuiserie','Carpentry'],['Cordonnerie','Shoemaking'],['Agriculture et maraîchage','Farming and market gardening'],['Vannerie et artisanat','Basketry and crafts'],['Restauration','Catering']];
+const road=[
+ ['done',['Création de l\'association','Association founded'],['Déclaration en préfecture selon la loi n° 90/053.','Declared at the prefecture under Law No. 90/053.']],
+ ['now',['Recherche de partenaires et de financements','Looking for partners and funding'],['Réponse aux appels à projets, rencontres avec les bailleurs.','Answering calls for proposals, meeting donors.']],
+ ['',['Demande d\'agrément MINEFOP','MINEFOP approval application'],['Dossier du centre de formation aux métiers.','Application file for the vocational training centre.']],
+ ['',['Aménagement des locaux et équipement','Fitting out premises and equipment'],['Ateliers accessibles et matériel adapté.','Accessible workshops and adapted equipment.']],
+ ['',['Premières promotions','First intakes'],['Accueil des premiers apprenants.','Welcoming the first learners.']]
+];
+const help=[
+ [['Bailleurs de fonds','Donors and funders'],['Financez un programme, l\'équipement d\'un atelier ou les bourses des apprenants. Nous rendons compte de chaque franc reçu.','Fund a programme, a workshop\'s equipment or learners\' grants. We account for every franc received.']],
+ [['Entreprises et artisans','Companies and craftspeople'],['Accueillez des apprentis, recrutez nos stagiaires ou donnez du matériel.','Host apprentices, hire our trainees or donate equipment.']],
+ [['Bénévoles','Volunteers'],['Interprètes en langue des signes, formateurs, enseignants : partagez votre savoir-faire.','Sign language interpreters, trainers, teachers: share your skills.']],
+ [['Dons','Donations'],['Chaque don, même modeste, aide à lancer les premières formations.','Every gift, however small, helps launch the first training courses.']]
+];
+const renderLists=()=>{
+ $('publicsList').innerHTML=publics.map(([i,a,b])=>`<div class="card">${ico[i]}<h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></div>`).join('');
+ $('stepsList').innerHTML=steps.map(([a,b],k)=>`<li><span class="n" aria-hidden="true">${k+1}</span><div><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></div></li>`).join('');
+ $('tradesList').innerHTML=trades.map(a=>`<li>${esc(t(a))}</li>`).join('');
+ $('roadList').innerHTML=road.map(([c,a,b])=>`<li class="${c}"><b>${esc(t(a))}${c==='now'?(L==='en'?' (in progress)':' (en cours)'):''}</b><span>${esc(t(b))}</span></li>`).join('');
+ $('helpList').innerHTML=help.map(([a,b])=>`<div class="card"><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></div>`).join('');
+};
+
+/* ---------- Langue ---------- */
+const langBtns=[...document.querySelectorAll('[data-lang]')];
+const setLang=l=>{
+ L=l==='en'?'en':'fr';
+ document.documentElement.lang=L;document.title=t(M.title);
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=L==='en'?EN[e.dataset.t]:FR.get(e);if(v!=null)e.innerHTML=v});
+ document.querySelectorAll('[data-tl]').forEach(e=>{const v=L==='en'?EN[e.dataset.tl]:FR.get(e);if(v!=null)e.setAttribute('aria-label',v)});
+ langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)));
+ renderLists();renderGal();applyConfig();
+ try{localStorage.setItem('lang',L)}catch(e){}
+};
+langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* ---------- Taille du texte ---------- */
+const fsBtns=[...document.querySelectorAll('[data-fs]')];
+const setFs=v=>{document.documentElement.style.setProperty('--fs',v);fsBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fs===v)));try{localStorage.setItem('fs',v)}catch(e){}};
+fsBtns.forEach(b=>b.addEventListener('click',()=>setFs(b.dataset.fs)));
+try{const v=localStorage.getItem('fs');if(v&&fsBtns.some(b=>b.dataset.fs===v))setFs(v)}catch(e){}
+
+/* ---------- Galerie : liste dans photos/galerie.js ---------- */
+const photos=(Array.isArray(window.GALERIE)?window.GALERIE:[]).filter(p=>p&&p.fichier);
+let filter='',cur=-1;
+const src=p=>/^https:\/\//.test(p.fichier)?p.fichier:'photos/'+String(p.fichier).split('/').map(encodeURIComponent).join('/');
+const cap=p=>(L==='en'?(p.en||p.fr):(p.fr||p.en))||'';
+const shown=()=>photos.filter(p=>!filter||p.type===filter);
+function renderGal(){
+ const list=shown();
+ $('grid').innerHTML=list.map((p,i)=>{
+  const c=cap(p),k=M.cat[p.type]?t(M.cat[p.type]):'';
+  return `<figure class="ph"><button type="button" class="open" data-i="${i}" aria-label="${esc(t(M.open)+(c?' : '+c:''))}"><img src="${esc(src(p))}" alt="${esc(c||k)}" loading="lazy"></button><figcaption><span class="cat">${esc(k)}</span>${c?`<span>${esc(c)}</span>`:''}</figcaption></figure>`;
+ }).join('');
+ $('empty').hidden=list.length>0;
+ if(!list.length)$('emptyTxt').textContent=photos.length?t(M.none):(L==='en'?EN.g_e:FR.get($('emptyTxt')));
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderGal()}));
+
+const box=$('box');
+const show=i=>{
+ const list=shown();if(!list.length)return;
+ cur=(i+list.length)%list.length;const p=list[cur],c=cap(p);
+ $('boxImg').src=src(p);$('boxImg').alt=c;$('boxCap').textContent=c;
+ if(!box.open){if(box.showModal)box.showModal();else box.setAttribute('open','')}
+};
+const closeBox=()=>box.close?box.close():box.removeAttribute('open');
+$('grid').addEventListener('click',e=>{const o=e.target.closest('[data-i]');if(o)show(+o.dataset.i)});
+$('boxPrev').addEventListener('click',()=>show(cur-1));
+$('boxNext').addEventListener('click',()=>show(cur+1));
+$('boxClose').addEventListener('click',closeBox);
+box.addEventListener('click',e=>{if(e.target===box)closeBox()});
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+/* ---------- Coordonnées : config.js ---------- */
+const C=window.SITE||{};
+const has=v=>typeof v==='string'&&v.trim()!=='';
+const digits=v=>String(v||'').replace(/[^\d]/g,'');
+function applyConfig(){
+ if(has(C.nom))document.querySelectorAll('.cfg-nom').forEach(e=>e.textContent=C.nom);
+ if(has(C.adresse))$('cAdr').textContent=C.adresse;
+ if(has(C.telephone))$('cTel').textContent=C.telephone;
+ if(has(C.courriel))$('cMail').innerHTML=`<a href="mailto:${esc(C.courriel)}">${esc(C.courriel)}</a>`;
+ if(has(C.recepisse))$('cRec').textContent=C.recepisse;
+ if(digits(C.whatsapp)){$('cWa').hidden=false;$('cWa').href='https://wa.me/'+digits(C.whatsapp)}
+ if(has(C.nom))document.title=C.nom;
+}
+$('draft').hidden=['nom','adresse','telephone','courriel'].every(k=>has(C[k]));
+
+/* ---------- Formulaire : ouvre la messagerie du visiteur ---------- */
+const form=$('form'),msg=$('msg');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const bad=[...form.querySelectorAll('[required]')].find(f=>!f.value.trim());
+ if(bad){msg.textContent=t(M.fill)+bad.closest('label').querySelector('span').textContent.trim()+'.';bad.focus();return}
+ const sel=$('objet'),obj=sel.options[sel.selectedIndex].textContent.trim();
+ const body=`${$('texte').value.trim()}\n\n— ${$('nom').value.trim()}\n${$('tel').value.trim()}\n(${obj})`;
+ if(has(C.courriel)){
+  location.href=`mailto:${encodeURIComponent(C.courriel.trim())}?subject=${encodeURIComponent(t(M.subj)+' : '+obj)}&body=${encodeURIComponent(body)}`;
+  msg.textContent=t(M.mailOpen)+C.courriel.trim()+'.';
+ }else if(digits(C.whatsapp)){
+  window.open('https://wa.me/'+digits(C.whatsapp)+'?text='+encodeURIComponent(body),'_blank','noopener');
+  msg.textContent=t(M.waOpen);
+ }else msg.textContent=t(M.noMail);
+});
+
+/* Langue de départ */
+let start='fr';
+try{start=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'fr')}catch(e){}
+setLang(start);
+})();
