@@ -60,12 +60,15 @@ window.GALERIE = [
   un guillemet manque.
 - **Droit à l'image :** gardez l'accord écrit des personnes photographiées, et des parents pour les enfants.
 
-## 3. Présenter l'équipe et les partenaires
+## 3. Actualités, équipe et partenaires
 
 - **Équipe :** mettez les photos dans le dossier `equipe` (facultatif : sans photo, les initiales s'affichent),
   puis ajoutez une ligne par personne dans `equipe/equipe.js`, sur le modèle indiqué en haut du fichier.
 - **Partenaires :** mettez les logos dans le dossier `partenaires`, puis ajoutez une ligne par partenaire dans
   `partenaires/partenaires.js`. Le type vaut `"financier"`, `"technique"` ou `"institutionnel"`.
+- **Actualités :** ajoutez un bloc par nouvelle dans `actualites/actualites.js` (date, titre, texte, et leur
+  traduction anglaise si vous l'avez), avec la photo éventuelle dans le dossier `actualites`. Les plus récentes
+  s'affichent en premier ; un texte long se replie avec « Lire la suite ».
 - Tant qu'une liste est vide, le site affiche un message « bientôt » à la place.
 - Demandez l'accord des personnes et des organisations avant de publier leur nom, leur photo ou leur logo.
 

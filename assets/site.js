@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n10:'News',w_h:'News',w_l:'News from AFIPH: projects, training, meetings and partnerships.',w_e:'AFIPH\'s first news will be published here.',
+ w_a:'Publish a news item',w_ft:'Title in French',w_et:'Title in English',w_d:'Date',w_p:'Photo (optional)',w_fx:'Text in French',w_ex:'Text in English',
  n8:'Team',n9:'Partners',
  t_h:'Our team',t_l:'The members of the board and the people who keep AFIPH going day to day.',t_e:'Our team will be introduced here soon.',
  t_a:'Add a person',t_n:'Full name',t_rf:'Role in French',t_re:'Role in English',t_o:'Display order',t_p:'Photo (optional)',
@@ -49,6 +51,7 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ more:['Lire la suite','Read more'],less:['Réduire','Show less'],needTitle:['Indiquez un titre.','Please enter a title.'],
  ptype:{financier:['Partenaire financier','Funding partner'],technique:['Partenaire technique','Technical partner'],institutionnel:['Partenaire institutionnel','Institutional partner']},
  visit:['Voir le site de ','Visit the website of '],
  add:['Ajouter','Add'],saveEdit:['Enregistrer les modifications','Save changes'],
@@ -221,6 +224,20 @@ redraws.push(()=>{
  $('teamGrid').innerHTML=EQ.map((p,i)=>memHTML(p,i,p.photo?fileSrc('equipe',p.photo):'')).join('');$('teamEmpty').hidden=EQ.length>0;
  $('partGrid').innerHTML=PA.map(p=>ptHTML(p,p.logo?fileSrc('partenaires',p.logo):'')).join('');$('partEmpty').hidden=PA.length>0;
 });
+
+/* ---------- Actualités : affichage ---------- */
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return '';try{return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(L==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+const newsHTML=(p,img,ed)=>{
+ const ti=(L==='en'?(p.title||p.titre):(p.titre||p.title))||'',tx=(L==='en'?(p.text||p.texte):(p.texte||p.text))||'';
+ const long=tx.length>280;
+ return `<article class="art2">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<div class="in">${p.date?`<time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>`:''}<h3>${esc(ti)}</h3>${tx?`<p class="tx">${esc(tx)}</p>`:''}${long?`<button type="button" class="more" aria-expanded="false">${esc(t(M.more))}</button>`:''}${ed||''}</div></article>`;
+};
+const byDate=a=>a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||((y.at||0)-(x.at||0)));
+document.getElementById('newsGrid').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const a=b.closest('.art2');const o=a.classList.toggle('open');b.textContent=t(o?M.less:M.more);b.setAttribute('aria-expanded',String(o))});
+
+/* ---------- Actualités : liste dans actualites/actualites.js ---------- */
+const NW=byDate((Array.isArray(window.ACTUALITES)?window.ACTUALITES:[]).filter(p=>p&&(p.titre||p.title)));
+redraws.push(()=>{$('newsGrid').innerHTML=NW.map(p=>newsHTML(p,p.photo?fileSrc('actualites',p.photo):'')).join('');$('newsEmpty').hidden=NW.length>0});
 
 /* Langue de départ */
 let start='fr';
