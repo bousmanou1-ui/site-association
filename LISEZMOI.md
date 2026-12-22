@@ -73,6 +73,8 @@ window.GALERIE = [
   description). Les événements passés disparaissent d'eux-mêmes du site.
 - **Vidéos :** ajoutez un bloc par vidéo dans `videos/videos.js`, avec un lien YouTube (la vidéo s'affiche dans le
   site et ne se charge qu'à la lecture) ou Facebook, ou un fichier MP4 court mis dans le dossier `videos`.
+- **Réalisations des apprenants :** mettez les photos dans le dossier `realisations` et ajoutez un bloc par œuvre
+  dans `realisations/realisations.js` (titre, filière, prénom, « commande » pour afficher un bouton WhatsApp).
 - **Témoignages :** ajoutez un bloc par témoignage dans `temoignages/temoignages.js` (nom ou prénom, qui est la
   personne, ses mots en français et en anglais), avec la photo éventuelle dans le dossier `temoignages`.
   Uniquement avec l'accord de la personne.

@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n19:'Learners\' work',rz_h:'Our learners\' work',rz_l:'Clothes, furniture, crafts, hairstyles, IT projects: our learners\' skills, in pictures.',rz_fl:'Filter by trade',rz_e:'Our learners\' first pieces of work will be shown here as soon as training starts.',
+ rz_a:'Add a piece of work',rz_ap:'A sharp photo, taken in daylight against a plain background, shows the piece at its best. Ask the learner\'s consent before publishing their work and first name.',rz_p:'Photo *',rz_t:'Trade',rz_b:'Learner\'s first name (optional)',rz_o:'Available to order?',rz_no:'No',rz_yes:'Yes',rz_df:'Description in French (optional)',rz_de:'Description in English (optional)',
  n18:'Companies',bz_h:'Companies: become partners for inclusion',bz_l:'AFIPH, which is being set up, is building its first partnerships. Your company can help it train people with disabilities in sought-after trades and open the doors to employment for them.',
  bz_ap:'Host apprentices and trainees',bz_apd:'Open your workshops or offices for hands-on training, supervised together with us.',
  bz_re:'Recruit',bz_red:'Offer jobs to trained people, with our support to adapt the workstation if needed.',
@@ -85,6 +87,8 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ rzAll:['Toutes','All'],rzOther:['Autre','Other'],rzBy:['Réalisé par ','Made by '],rzOrder:['Commander sur WhatsApp','Order on WhatsApp'],rzOrderMsg:['Bonjour AFIPH, je suis intéressé(e) par cette réalisation de vos apprenants : ','Hello AFIPH, I am interested in this piece made by your learners: '],
+ rzNeedPh:['Ajoutez une photo de la réalisation.','Please add a photo of the piece.'],rzZoom:['Voir la photo en grand : ','View the full-size photo: '],
  bzNeed:['Indiquez le nom de l\'entreprise, votre nom et votre téléphone.','Please give the company name, your name and your phone number.'],bzSoon:['Les propositions en ligne seront bientôt ouvertes. En attendant, utilisez la rubrique Contact.','Online proposals will open soon. In the meantime, please use the Contact section.'],
  bzHead:['Bonjour AFIPH, notre entreprise souhaite étudier un partenariat avec vous.','Hello AFIPH, our company would like to discuss a partnership with you.'],bzLbl:{e:['Entreprise : ','Company: '],s:['Secteur : ','Sector: '],n:['Contact : ','Contact: '],t:['Téléphone : ','Phone: '],v:['Ville : ','Town: '],k:['Intérêts : ','Interests: '],m:['Message : ','Message: ']},bzSubj:['Proposition de partenariat','Partnership proposal'],
  adFee:['Cotisation : ','Membership fee: '],adFeeNo:['Le montant de la cotisation vous sera communiqué lors de votre demande.','The membership fee will be given to you when you apply.'],
@@ -467,6 +471,29 @@ $('bzForm').addEventListener('submit',e=>{
  if(via==='wa'&&bzWa()){window.open('https://wa.me/'+bzWa()+'?text='+encodeURIComponent(body),'_blank','noopener');$('bzOut').textContent=t(M.adOpened)}
  else if(bzMail()){location.href='mailto:'+encodeURIComponent(bzMail())+'?subject='+encodeURIComponent(t(M.bzSubj)+' – '+en)+'&body='+encodeURIComponent(body);$('bzOut').textContent=t(M.adMlOpened)}
 });
+
+/* ---------- Réalisations des apprenants ---------- */
+let RZF='all',RZLIST=[];
+const rzWa=()=>waNum(C.whatsapp);
+const rzTrade=k=>trades[+k]?t(trades[+k]):t(M.rzOther);
+function rzFillSel(){const s=document.getElementById('rzTr');if(!s)return;const v=s.value;s.innerHTML=trades.map((x,i)=>`<option value="${i}">${esc(t(x))}</option>`).join('')+`<option value="x">${esc(t(M.rzOther))}</option>`;if(v)s.value=v}
+const rzHTML=(p,i,img,ed)=>{
+ const ti=(L==='en'?(p.title||p.titre):(p.titre||p.title))||'',ds=(L==='en'?(p.en||p.fr):(p.fr||p.en))||'',w=rzWa();
+ const ord=p.commande&&w?`<a class="ord" href="https://wa.me/${w}?text=${encodeURIComponent(t(M.rzOrderMsg)+ti)}" target="_blank" rel="noopener">${esc(t(M.rzOrder))}</a>`:'';
+ return `<figure class="rz">${img?`<a class="ph" href="${esc(img)}" target="_blank" rel="noopener" aria-label="${esc(t(M.rzZoom)+ti)}"><img src="${esc(img)}" alt="${esc(ti)}" loading="lazy"></a>`:''}<figcaption><span class="tr">${esc(rzTrade(p.filiere))}</span><b>${esc(ti)}</b>${p.auteur?`<span class="by">${esc(t(M.rzBy)+p.auteur)}</span>`:''}${ds?`<p>${esc(ds)}</p>`:''}${ord}${ed||''}</figcaption></figure>`;
+};
+function rzFilters(all){
+ const ks=[...new Set(all.map(p=>String(p.filiere)))].sort((a,b)=>(trades[+a]?+a:99)-(trades[+b]?+b:99));
+ if(RZF!=='all'&&!ks.includes(RZF))RZF='all';
+ $('rzFilt').innerHTML=ks.length>1?[['all',t(M.rzAll)],...ks.map(k=>[k,rzTrade(k)])].map(([k,n])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${RZF===k}">${esc(n)}</button>`).join(''):'';
+}
+const rzSort=a=>{RZLIST=a;rzFilters(a);return a.filter(p=>RZF==='all'||String(p.filiere)===RZF).sort((x,y)=>(y.at||0)-(x.at||0))};
+redraws.push(rzFillSel);
+
+/* ---------- Réalisations : liste dans realisations/realisations.js ---------- */
+const RZ=(Array.isArray(window.REALISATIONS)?window.REALISATIONS:[]).filter(p=>p&&(p.titre||p.title)&&p.photo).map((p,i)=>({...p,filiere:p.filiere??'x',at:-i}));
+redraws.push(()=>{const l=rzSort(RZ.slice());$('rzGrid').innerHTML=l.map((p,i)=>rzHTML(p,i,fileSrc('realisations',p.photo))).join('');$('rzEmpty').hidden=RZ.length>0});
+$('rzFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;RZF=b.dataset.f;redraws.forEach(f=>f())});
 
 /* Langue de départ */
 let start='fr';
