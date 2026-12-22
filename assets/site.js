@@ -78,7 +78,7 @@ const EN={
  s_h:'Our programmes, from training to work',s_l:'A complete pathway, which each person follows at their own pace.',
  c_h:'Our workshops, then a training centre',
  c_p:'To begin with, as soon as the association is established, we will offer training workshops adapted to each disability. In the longer term, we want to create a vocational training centre, for which we will seek approval from the Ministry of Employment and Vocational Training (MINEFOP). Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
- c_f:'Planned trades',c_n:'Example trades, to be set according to local market needs and the approval.',c_r:'Where are we now?',
+ c_f:'Workshop examples',c_n:'Example topics: the programme will be chosen with the participants, according to their needs and wishes.',c_r:'Where are we now?',
  g_h:'Our training and workshops in pictures',g_l:'Learners at work, workshops and training sessions of the association.',
  g_fl:'Filter photos',g_all:'All',g_for:'Training',g_ate:'Workshops',
  g_e:'The first photos of our training sessions and workshops are coming soon.',
@@ -171,7 +171,7 @@ const steps=[
  [['Insertion socio-économique','Socio-economic inclusion'],['Aide à la recherche d\'emploi, à la création d\'activité génératrice de revenus et suivi après la formation.','Help with finding a job or starting an income-generating activity, and follow-up after training.']],
  [['Éducation inclusive','Inclusive education'],['Sensibilisation des familles et des enseignants, et soutien à la scolarisation des enfants handicapés ou vulnérables.','Awareness-raising for families and teachers, and support for the schooling of children with disabilities or in vulnerable situations.']]
 ];
-const trades=[['Couture et stylisme','Tailoring and fashion'],['Coiffure et esthétique','Hairdressing and beauty'],['Informatique et bureautique','IT and office skills'],['Menuiserie','Carpentry'],['Cordonnerie','Shoemaking'],['Agriculture et maraîchage','Farming and market gardening'],['Vannerie et artisanat','Basketry and crafts'],['Restauration','Catering']];
+const trades=[['Lire et écrire en braille','Reading and writing braille'],['Langue des signes, pour les personnes sourdes et leurs proches','Sign language, for deaf people and their families'],['Lecture, écriture et calcul','Reading, writing and numeracy'],['Utiliser un téléphone et un ordinateur adaptés','Using an adapted phone and computer'],['Se déplacer en autonomie avec une canne blanche','Getting around independently with a white cane'],['Gérer son argent et le mobile money','Managing money and mobile money'],['Connaître ses droits','Knowing your rights'],['Prendre confiance et prendre la parole','Building confidence and speaking up']];
 const road=[
  ['now',['Création de l\'association','Setting up the association'],['Déclaration en préfecture selon la loi n° 90/053 : démarches en cours.','Registration at the prefecture under Law No. 90/053: in progress.']],
  ['',['Premiers ateliers de formation','First training workshops'],['Dès la création de l\'association : des ateliers adaptés à chaque handicap.','As soon as the association is established: workshops adapted to each disability.']],
