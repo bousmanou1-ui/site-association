@@ -73,6 +73,8 @@ window.GALERIE = [
   description). Les événements passés disparaissent d'eux-mêmes du site.
 - **Vidéos :** ajoutez un bloc par vidéo dans `videos/videos.js`, avec un lien YouTube (la vidéo s'affiche dans le
   site et ne se charge qu'à la lecture) ou Facebook, ou un fichier MP4 court mis dans le dossier `videos`.
+- **Blog :** un bloc par article dans `blog/blog.js` (titre, catégorie, auteur, date, chapeau, texte entre accents graves `` ` ``).
+  Les photos d'illustration vont dans le dossier `blog`. Le modèle est expliqué en haut du fichier.
 - **Boutique :** mettez les photos dans le dossier `boutique` et ajoutez un bloc par produit dans `boutique/boutique.js`
   (nom, prix en FCFA, filière, statut disponible / sur commande / épuisé). Les commandes arrivent par WhatsApp
   sur le numéro « whatsapp » de config.js ; rien n'est payé en ligne.

@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n21:'Blog',bl_h:'The blog',bl_l:'Personal stories, advice, trades and perspectives on the inclusion of people with disabilities in Cameroon: take the time to read.',bl_fl:'Filter by category',bl_e:'The first blog posts are coming soon.',bl_rl:'Article',bl_x:'Close ✕',
+ bl_a:'Write a post',bl_ap:'Separate paragraphs with a blank line. A line starting with "##" becomes a subheading, a line starting with "-" a bullet point. Ask the consent of the people quoted or photographed.',bl_c:'Category',bl_au:'Author (optional)',bl_ph:'Illustration photo (optional)',bl_cf:'Standfirst in French (2 or 3 sentences)',bl_ce:'Standfirst in English',bl_xf:'Text in French',bl_xe:'Text in English',bl_pub:'Publish',
  n20:'Shop',bt_h:'Our learners\' shop',bt_l:'Handmade products by our learners. Every purchase values their work and supports their training.',bt_e:'The shop will open with our learners\' first products.',
  bt_ch:'Your basket',bt_tt:'Estimated total',bt_cu:'Your name',bt_cl:'Town and district',bt_go:'Order on WhatsApp',bt_nt:'Nothing is paid online. After your message, we will contact you to confirm availability, delivery or collection, and payment method.',bt_fab:'Basket',
  bt_a:'Add a product',bt_ap:'A square, sharp photo taken in daylight shows the product at its best. Leave the price blank to show "Price on request".',bt_nf:'Product name in French',bt_ne:'Name in English',bt_px:'Price in FCFA',bt_st:'Availability',bt_s1:'Available',bt_s2:'Made to order',bt_s3:'Sold out',bt_cw:'Orders',bt_cn:'WhatsApp number that receives orders',
@@ -90,6 +92,8 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ blCats:[['Témoignages','Personal stories'],['Conseils pratiques','Practical advice'],['Métiers et formation','Trades and training'],['Inclusion et droits','Inclusion and rights'],['Vie de l\'association','Association life']],
+ blAll:['Tous','All'],blRead:['Lire l\'article','Read the post'],blBy:['Par ','By '],blMin:[' min de lecture',' min read'],blWa:['Partager sur WhatsApp','Share on WhatsApp'],blFb:['Partager sur Facebook','Share on Facebook'],blNeedTx:['Écrivez le texte de l\'article.','Please write the text of the post.'],
  btSt:{ok:['Disponible','Available'],oc:['Sur commande','Made to order'],so:['Épuisé','Sold out']},btAsk:['Prix sur demande','Price on request'],btAdd:['Ajouter au panier','Add to basket'],btIn:['Dans le panier ✓','In basket ✓'],btOut:['Épuisé','Sold out'],
  btLess:['Retirer un','Remove one'],btMore:['Ajouter un','Add one'],btOrder:['Bonjour AFIPH, je souhaite commander :','Hello AFIPH, I would like to order:'],btTotal:['Total indicatif : ','Estimated total: '],btAskP:['prix à confirmer','price to be confirmed'],btName:['Nom : ','Name: '],btPlace:['Ville et quartier : ','Town and district: '],
  btOpened:['WhatsApp s\'ouvre avec votre commande : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your order: just send it.'],btSoon:['Les commandes en ligne ouvriront bientôt.','Online orders will open soon.'],btEmptyC:['Votre panier est vide.','Your basket is empty.'],btCfgOk:['Numéro enregistré.','Number saved.'],btNeedPh:['Ajoutez une photo du produit.','Please add a photo of the product.'],
@@ -544,6 +548,47 @@ redraws.push(btFillSel,renderCart);
 /* ---------- Boutique : liste dans boutique/boutique.js ---------- */
 BTALL=(Array.isArray(window.BOUTIQUE)?window.BOUTIQUE:[]).filter(p=>p&&(p.nom||p.name)&&p.photo).map((p,i)=>({...p,id:p.id||('p'+i+'-'+String(p.nom||p.name).replace(/\W+/g,'').slice(0,20)),filiere:p.filiere??'x',statut:p.statut||'ok'}));
 redraws.unshift(()=>{const o={ok:0,oc:1,so:2};const l=BTALL.slice().sort((x,y)=>(o[x.statut]||0)-(o[y.statut]||0));$('btGrid').innerHTML=l.map((p,i)=>btHTML(p,i,fileSrc('boutique',p.photo))).join('');$('btEmpty').hidden=BTALL.length>0});
+
+/* ---------- Blog ---------- */
+let BLF='all',BLALL=[];
+const blCat=k=>M.blCats[+k]?t(M.blCats[+k]):t(M.blCats[0]);
+const blF=(p,fr,en)=>(L==='en'?(p[en]||p[fr]):(p[fr]||p[en]))||'';
+const blMin=p=>Math.max(1,Math.round((blF(p,'texte','text').split(/\s+/).length)/200));
+const blMeta=p=>[p.auteur?t(M.blBy)+p.auteur:'',p.date?fmtDate(p.date):'',blMin(p)+t(M.blMin)].filter(Boolean).join(' · ');
+function blFillSel(){const s=document.getElementById('blCat');if(!s)return;const v=s.value;s.innerHTML=M.blCats.map((x,i)=>`<option value="${i}">${esc(t(x))}</option>`).join('');if(v)s.value=v}
+function blRich(tx){
+ return tx.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{
+  if(/^##\s*/.test(b))return `<h3>${esc(b.replace(/^##\s*/,''))}</h3>`;
+  const ls=b.split('\n');if(ls.every(l=>/^\s*[-•]\s+/.test(l)))return '<ul>'+ls.map(l=>`<li>${esc(l.replace(/^\s*[-•]\s+/,''))}</li>`).join('')+'</ul>';
+  return `<p>${esc(b).replace(/\n/g,'<br>')}</p>`}).join('');
+}
+const blImg={};
+const blHTML=(p,i,img,ed)=>{const ti=blF(p,'titre','title'),ch=blF(p,'chapeau','standfirst');blImg[p.id]=img||'';
+ return `<article class="bp">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<div class="in"><span class="cat">${esc(blCat(p.categorie))}</span><h3>${esc(ti)}</h3><span class="mt">${esc(blMeta(p))}</span>${ch?`<p>${esc(ch)}</p>`:''}<button type="button" class="rdb" data-rd="${esc(p.id)}">${esc(t(M.blRead))}</button>${ed||''}</div></article>`};
+function blFilters(all){
+ const ks=[...new Set(all.map(p=>String(M.blCats[+p.categorie]?+p.categorie:0)))].sort();
+ if(BLF!=='all'&&!ks.includes(BLF))BLF='all';
+ $('blFilt').innerHTML=ks.length>1?[['all',t(M.blAll)],...ks.map(k=>[k,blCat(k)])].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${BLF===k}">${esc(n)}</button>`).join(''):'';
+}
+const blSort=a=>{BLALL=a.slice();blFilters(a);return a.filter(p=>BLF==='all'||String(M.blCats[+p.categorie]?+p.categorie:0)===BLF).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||((y.at||0)-(x.at||0)))};
+let blOpen='',blFrom=null;
+function blShow(){
+ const p=BLALL.find(x=>x.id===blOpen);if(!p){if($('blRead').open)$('blRead').close();return}
+ const ti=blF(p,'titre','title'),ch=blF(p,'chapeau','standfirst'),img=blImg[p.id],site=(C.adresse_site||'').trim();
+ const msg=ti+(site?' – '+site:'');
+ $('blBody').innerHTML=`<article lang="${L}">${img?`<img src="${esc(img)}" alt="">`:''}<div class="bd"><span class="cat">${esc(blCat(p.categorie))}</span><h2 id="blTi">${esc(ti)}</h2><span class="mt">${esc(blMeta(p))}</span>${ch?`<p class="ch">${esc(ch)}</p>`:''}<div class="ct">${blRich(blF(p,'texte','text'))}</div><div class="sh"><a class="w" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${esc(t(M.blWa))}</a>${site?`<a class="f" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site)}" target="_blank" rel="noopener">${esc(t(M.blFb))}</a>`:''}</div></div></article>`;
+ $('blRead').setAttribute('aria-labelledby','blTi');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rd]');if(!b)return;blOpen=b.dataset.rd;blFrom=b;blShow();const d=$('blRead');if(!d.open){d.showModal();d.scrollTop=0;$('blClose').focus()}});
+$('blClose').addEventListener('click',()=>$('blRead').close());
+$('blRead').addEventListener('click',e=>{if(e.target===$('blRead'))$('blRead').close()});
+$('blRead').addEventListener('close',()=>{blOpen='';const b=blFrom&&document.querySelector(`[data-rd="${CSS.escape(blFrom.dataset.rd)}"]`);if(b)b.focus()});
+$('blFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;BLF=b.dataset.f;redraws.forEach(f=>f())});
+redraws.push(blFillSel,()=>{if(blOpen)blShow()});
+
+/* ---------- Blog : articles dans blog/blog.js ---------- */
+const BL=(Array.isArray(window.BLOG)?window.BLOG:[]).filter(p=>p&&(p.titre||p.title)&&(p.texte||p.text)).map((p,i)=>({...p,id:'a'+i,categorie:p.categorie??0}));
+redraws.unshift(()=>{const l=blSort(BL.slice());$('blGrid').innerHTML=l.map((p,i)=>blHTML(p,i,p.photo?fileSrc('blog',p.photo):'')).join('');$('blEmpty').hidden=BL.length>0});
 
 /* Langue de départ */
 let start='fr';
