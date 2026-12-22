@@ -559,8 +559,10 @@ function blFillSel(){const s=document.getElementById('blCat');if(!s)return;const
 function blRich(tx){
  return tx.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{
   if(/^##\s*/.test(b))return `<h3>${esc(b.replace(/^##\s*/,''))}</h3>`;
-  const ls=b.split('\n');if(ls.every(l=>/^\s*[-•]\s+/.test(l)))return '<ul>'+ls.map(l=>`<li>${esc(l.replace(/^\s*[-•]\s+/,''))}</li>`).join('')+'</ul>';
-  return `<p>${esc(b).replace(/\n/g,'<br>')}</p>`}).join('');
+  const out=[];let txt=[],li=[];
+  const fl=()=>{if(txt.length){out.push(`<p>${txt.map(esc).join('<br>')}</p>`);txt=[]}if(li.length){out.push('<ul>'+li.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>');li=[]}};
+  b.split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s+(.*)$/);if(m){if(txt.length){const t0=li;li=[];fl();li=t0}li.push(m[1])}else{if(li.length)fl();txt.push(l)}});
+  fl();return out.join('')}).join('');
 }
 const blImg={};
 const blHTML=(p,i,img,ed)=>{const ti=blF(p,'titre','title'),ch=blF(p,'chapeau','standfirst');blImg[p.id]=img||'';
