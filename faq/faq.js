@@ -23,15 +23,15 @@ window.FAQ = [
     ordre: 2,
     qfr: "Le centre de formation est-il déjà ouvert ?",
     qen: "Is the training centre already open?",
-    rfr: "Pas encore. Le centre de formation aux métiers est en projet. Nous demanderons son agrément au ministère de l'Emploi et de la Formation professionnelle (MINEFOP) une fois l'association officiellement constituée, et nous annoncerons chaque étape dans la rubrique Actualités.",
-    ren: "Not yet. The vocational training centre is a project. We will apply for approval from the Ministry of Employment and Vocational Training (MINEFOP) once the association is officially established, and announce each step in the News section."
+    rfr: "Pas encore. Pour commencer, dès la création officielle de l'association, nous proposerons des ateliers de formation. Le centre de formation aux métiers est un projet à plus long terme : nous en demanderons l'agrément au ministère de l'Emploi et de la Formation professionnelle (MINEFOP) le moment venu. Nous annoncerons chaque étape dans la rubrique Actualités.",
+    ren: "Not yet. To begin with, as soon as the association is officially established, we will offer training workshops. The vocational training centre is a longer-term project: we will apply for its approval from the Ministry of Employment and Vocational Training (MINEFOP) in due course. We will announce each step in the News section."
   },
   {
     ordre: 3,
     qfr: "Quelles formations seront proposées ?",
     qen: "What training will be offered?",
-    rfr: "Les filières présentées dans la section « Le centre » sont des exemples. Elles seront fixées selon les besoins du marché local et l'agrément du centre. L'enseignement sera adapté à chaque handicap : langue des signes, braille et gros caractères, locaux accessibles, petits groupes.",
-    ren: "The trades listed in the \"The centre\" section are examples. They will be set according to local job market needs and the centre's approval. Teaching will be adapted to each disability: sign language, braille and large print, accessible premises, small groups."
+    rfr: "Pour commencer, des ateliers de formation, dès la création de l'association. Leurs thèmes seront fixés selon les besoins des participants et du marché local ; les filières présentées dans la section « Le centre » sont des exemples. L'enseignement sera adapté à chaque handicap : langue des signes, braille et gros caractères, lieux accessibles, petits groupes.",
+    ren: "To begin with, training workshops, as soon as the association is established. Their topics will be set according to the needs of participants and the local job market; the trades listed in the \"The centre\" section are examples. Teaching will be adapted to each disability: sign language, braille and large print, accessible venues, small groups."
   },
   {
     ordre: 4,
