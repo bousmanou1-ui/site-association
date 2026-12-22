@@ -28,7 +28,7 @@
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
   <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#galerie" data-t="n5">Photos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#contact" data-t="n7">Contact</a>
+   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#galerie" data-t="n5">Photos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#faq" data-t="n12">FAQ</a><a href="#contact" data-t="n7">Contact</a>
   </nav>
   <div class="tools">
    <a class="donate" href="#dons" data-t="d_btn">Faire un don</a>
@@ -209,10 +209,10 @@
 
 <section class="band temb" id="temoignages">
  <div class="wrap">
-  <h2 data-t="m_h">Ils témoignent</h2>
-  <p class="lead" data-t="m_l">Apprenants, familles, formateurs et employeurs racontent ce que l'AFIPH a changé pour eux.</p>
+  <h2 data-t="tm_h">Ils témoignent</h2>
+  <p class="lead" data-t="tm_l">Apprenants, familles, formateurs et employeurs racontent ce que l'AFIPH a changé pour eux.</p>
   <div class="tems" id="temGrid"></div>
-  <div class="empty2" id="temEmpty"><p data-t="m_e">Les premiers témoignages de nos apprenants et de leurs familles seront publiés ici.</p></div>
+  <div class="empty2" id="temEmpty"><p data-t="tm_e">Les premiers témoignages de nos apprenants et de leurs familles seront publiés ici.</p></div>
  </div>
 </section>
 
@@ -252,6 +252,16 @@
    <div><h3 data-t="d_ah">Après votre don</h3><p data-t="d_a">Envoyez-nous le message de confirmation de l'opération : nous vous remercierons et vous enverrons un reçu de l'AFIPH.</p><a class="wa" id="dWa" href="#" hidden data-t="d_wa">Envoyer sur WhatsApp</a></div>
    <div><h3 data-t="d_sh">En toute sécurité</h3><p data-t="d_s">Avant de valider, vérifiez que le nom affiché est bien celui indiqué ici. L'AFIPH ne vous demandera jamais votre code secret.</p><p data-t="d_o">Pour un virement bancaire ou un don en matériel, <a href="#contact">contactez-nous</a>.</p></div>
   </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2 data-t="fq_h">Questions fréquentes</h2>
+  <p class="lead" data-t="fq_l">Les réponses aux questions que l'on nous pose le plus souvent.</p>
+  <div class="faqs" id="faqGrid"></div>
+  <div class="empty2" id="faqEmpty"><p data-t="fq_e">Les questions fréquentes seront bientôt publiées ici.</p></div>
+  <p class="faqmore" data-t="fq_m">Vous ne trouvez pas votre réponse ? <a href="#contact">Écrivez-nous</a>.</p>
  </div>
 </section>
 
@@ -303,13 +313,14 @@
 <footer class="band">
  <div class="wrap">
   <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif régie par la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#contact" data-t="n7">Contact</a></div>
+  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#contact" data-t="n7">Contact</a></div>
  </div>
 </footer>
 
 <script src="config.js"></script>
 <script src="photos/galerie.js"></script>
 <script src="actualites/actualites.js"></script>
+<script src="faq/faq.js"></script>
 <script src="temoignages/temoignages.js"></script>
 <script src="equipe/equipe.js"></script>
 <script src="partenaires/partenaires.js"></script>

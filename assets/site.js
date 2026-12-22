@@ -5,8 +5,10 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
- n11:'Testimonials',m_h:'In their own words',m_l:'Trainees, families, trainers and employers tell what AFIPH has changed for them.',m_e:'The first testimonials from our trainees and their families will be published here.',
- m_a:'Add a testimonial',m_ap:'Only add a testimonial with the person\'s consent for their words, name and photo. A first name alone is enough if they prefer.',m_n:'Name or first name',m_rf:'Who are they? (French)',m_re:'Who are they? (English)',m_p:'Photo (optional)',m_qf:'Their words in French',m_qe:'Their words in English',
+ n12:'FAQ',fq_h:'Frequently asked questions',fq_l:'Answers to the questions we are asked most often.',fq_e:'Frequently asked questions will be published here soon.',fq_m:'Can\'t find your answer? <a href="#contact">Write to us</a>.',
+ fq_a:'Add a question',fq_qf:'Question in French',fq_qe:'Question in English',fq_rf:'Answer in French',fq_re:'Answer in English',
+ n11:'Testimonials',tm_h:'In their own words',tm_l:'Trainees, families, trainers and employers tell what AFIPH has changed for them.',tm_e:'The first testimonials from our trainees and their families will be published here.',
+ tm_a:'Add a testimonial',tm_ap:'Only add a testimonial with the person\'s consent for their words, name and photo. A first name alone is enough if they prefer.',tm_n:'Name or first name',tm_rf:'Who are they? (French)',tm_re:'Who are they? (English)',tm_p:'Photo (optional)',tm_qf:'Their words in French',tm_qe:'Their words in English',
  d_btn:'Donate',d_h:'Make a donation',d_l:'Your donation, however small, helps equip the workshops and train the first learners. It takes just a moment with Orange Money or MTN Mobile Money, from any phone.',
  d_ah:'After your donation',d_a:'Send us the confirmation message for the transaction: we will thank you and send you an AFIPH receipt.',d_wa:'Send on WhatsApp',
  d_sh:'Safe and secure',d_s:'Before confirming, check that the name displayed matches the one shown here. AFIPH will never ask for your PIN.',d_o:'For a bank transfer or a donation of equipment, <a href="#contact">contact us</a>.',
@@ -57,6 +59,7 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ needQ:['Écrivez la question.','Please write the question.'],
  needQuote:['Écrivez le témoignage.','Please write the testimonial.'],
  dCopy:['Copier le numéro','Copy number'],dCopied:['Numéro copié','Number copied'],dSoon:['Numéro bientôt disponible.','Number coming soon.'],
  dName:['Nom affiché : ','Displayed name: '],
@@ -284,6 +287,16 @@ const temHTML=(p,i,img,ed)=>{
 /* ---------- Témoignages : liste dans temoignages/temoignages.js ---------- */
 const TM=(Array.isArray(window.TEMOIGNAGES)?window.TEMOIGNAGES:[]).filter(p=>p&&(p.qfr||p.qen));
 redraws.push(()=>{$('temGrid').innerHTML=TM.map((p,i)=>temHTML(p,i,p.photo?fileSrc('temoignages',p.photo):'')).join('');$('temEmpty').hidden=TM.length>0});
+
+/* ---------- FAQ : affichage ---------- */
+const faqHTML=(p,i,img,ed)=>{
+ const q=(L==='en'?(p.qen||p.qfr):(p.qfr||p.qen))||'',r=(L==='en'?(p.ren||p.rfr):(p.rfr||p.ren))||'';
+ return `<details class="fq"><summary>${esc(q)}</summary>${r?`<p class="ans">${esc(r)}</p>`:''}${ed||''}</details>`;
+};
+
+/* ---------- FAQ : liste dans faq/faq.js ---------- */
+const FQ=byOrder((Array.isArray(window.FAQ)?window.FAQ:[]).filter(p=>p&&(p.qfr||p.qen)));
+redraws.push(()=>{$('faqGrid').innerHTML=FQ.map((p,i)=>faqHTML(p,i)).join('');$('faqEmpty').hidden=FQ.length>0});
 
 /* Langue de départ */
 let start='fr';

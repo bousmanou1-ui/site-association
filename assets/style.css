@@ -229,3 +229,14 @@ a.pt:hover{border-color:var(--ind2)}
 .tem .av{width:56px;height:56px;font-size:1.15rem;margin:0;flex:none}
 .tem figcaption span{display:grid}
 .tem figcaption small{color:var(--soft);font-size:.95rem}
+/* FAQ */
+.faqs{display:grid;gap:12px;margin-top:28px;max-width:900px}
+.fq{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:18px 22px;font:700 1.12rem/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--ind2);font:800 1.5rem/1 "Baloo 2",sans-serif}
+.fq[open] summary::after{content:"\2212";background:var(--red);color:#141a3a}
+.fq summary:focus-visible{outline:3px solid var(--ind2);outline-offset:3px;border-radius:18px}
+.fq .ans{padding:0 22px 20px;margin:0;color:var(--soft);white-space:pre-line;max-width:none}
+.fq .ed2{padding:0 22px 18px}
+.faqmore{margin-top:22px}

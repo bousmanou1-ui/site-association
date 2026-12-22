@@ -72,6 +72,7 @@ window.GALERIE = [
 - **Témoignages :** ajoutez un bloc par témoignage dans `temoignages/temoignages.js` (nom ou prénom, qui est la
   personne, ses mots en français et en anglais), avec la photo éventuelle dans le dossier `temoignages`.
   Uniquement avec l'accord de la personne.
+- **Questions fréquentes :** modifiez ou complétez `faq/faq.js` (question et réponse, en français et en anglais).
 - Tant qu'une liste est vide, le site affiche un message « bientôt » à la place.
 - Demandez l'accord des personnes et des organisations avant de publier leur nom, leur photo ou leur logo.
 
