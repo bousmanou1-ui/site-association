@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n14:'Videos',vd_h:'Our videos',vd_l:'Training sessions, workshops and highlights from AFIPH, on video.',vd_e:'Our first videos will be published here soon.',vd_n:'Videos use mobile data: they only load when you press play.',
+ vd_a:'Add a video',vd_ap:'Two options: upload a short video (MP4, under 32 MB, about 1 to 3 minutes), or paste the link of a video already published on YouTube or Facebook, which takes up no space. Ask for the consent of the people filmed.',vd_f:'Video file',vd_u:'… or YouTube / Facebook link',vd_df:'Caption in French (optional)',vd_de:'Caption in English (optional)',
  n13:'Events',ev_hd:'Upcoming events',ev_ld:'Training sessions, workshops, meetings and awareness days: come and meet us.',ev_e:'No events have been announced yet. Check back soon, or follow our news.',
  ev_a:'Announce an event',ev_ap:'Past events disappear automatically for visitors. You still see them here, greyed out, so you can delete them or turn them into a news item.',ev_h1:'Time (optional)',ev_l1:'Place',
  n12:'FAQ',fq_h:'Frequently asked questions',fq_l:'Answers to the questions we are asked most often.',fq_e:'Frequently asked questions will be published here soon.',fq_m:'Can\'t find your answer? <a href="#contact">Write to us</a>.',
@@ -61,6 +63,9 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ vWatch:['Regarder sur ','Watch on '],vPlay:['Lire la vidéo : ','Play video: '],vSite:['le site d\'origine','the original site'],
+ vNeed:['Choisissez un fichier vidéo ou collez un lien.','Choose a video file or paste a link.'],vBig:['Cette vidéo dépasse 32 Mo. Raccourcissez-la, ou publiez-la sur YouTube et collez le lien.','This video is over 32 MB. Shorten it, or publish it on YouTube and paste the link.'],
+ vType:['Ce fichier n\'est pas une vidéo.','This file is not a video.'],
  evPast:['Passé','Past'],evAt:['à ','at '],
  needQ:['Écrivez la question.','Please write the question.'],
  needQuote:['Écrivez le témoignage.','Please write the testimonial.'],
@@ -317,6 +322,28 @@ const evSort=(a,all)=>{const td=todayStr();return (all?a:a.filter(p=>(p.date||''
 /* ---------- Événements à venir : liste dans evenements/evenements.js ---------- */
 const EVS=(Array.isArray(window.EVENEMENTS)?window.EVENEMENTS:[]).filter(p=>p&&(p.titre||p.title)&&p.date);
 redraws.push(()=>{const l=evSort(EVS.slice(),false);$('evGrid').innerHTML=l.map((p,i)=>evHTML(p,i)).join('');$('evEmpty').hidden=l.length>0});
+
+const CAN_EMBED=true;
+/* ---------- Galerie vidéo : affichage ---------- */
+const ytId=u=>{const m=/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(u||'');return m?m[1]:''};
+const vHost=u=>{try{const h=new URL(u).hostname.replace(/^(www|m|web)\./,'');return /youtu/.test(h)?'YouTube':/facebook|fb\.watch/.test(h)?'Facebook':/tiktok/.test(h)?'TikTok':/instagram/.test(h)?'Instagram':''}catch(e){return ''}};
+const vidHTML=(p,src,ed)=>{
+ const ti=(L==='en'?(p.title||p.titre):(p.titre||p.title))||'',cap=(L==='en'?(p.en||p.fr):(p.fr||p.en))||'';
+ let media='';
+ if(src)media=`<video controls preload="none" playsinline src="${esc(src)}#t=0.1" aria-label="${esc(ti)}"></video>`;
+ else if(/^https:\/\//i.test(p.lien||'')){
+  const id=ytId(p.lien);
+  if(id&&CAN_EMBED)media=`<button type="button" class="ply" data-yt="${esc(id)}" aria-label="${esc(t(M.vPlay)+ti)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"><span class="pb"></span></button>`;
+  else media=`<a class="ply" href="${esc(p.lien)}" target="_blank" rel="noopener"><span class="pb">${esc(t(M.vWatch)+(vHost(p.lien)||t(M.vSite)))}</span></a>`;
+ }
+ return `<figure class="vd">${media}<figcaption><b>${esc(ti)}</b>${cap?`<span>${esc(cap)}</span>`:''}${ed||''}</figcaption></figure>`;
+};
+document.getElementById('vidGrid').addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)});
+const vidNote=n=>{$('vidNote').hidden=!n};
+
+/* ---------- Galerie vidéo : liste dans videos/videos.js ---------- */
+const VD=(Array.isArray(window.VIDEOS)?window.VIDEOS:[]).filter(p=>p&&(p.titre||p.title)&&(p.fichier||p.lien));
+redraws.push(()=>{$('vidGrid').innerHTML=VD.map(p=>vidHTML(p,p.fichier?fileSrc('videos',p.fichier):'')).join('');$('vidEmpty').hidden=VD.length>0;vidNote(VD.length)});
 
 /* Langue de départ */
 let start='fr';

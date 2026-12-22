@@ -71,6 +71,8 @@ window.GALERIE = [
   s'affichent en premier ; un texte long se replie avec « Lire la suite ».
 - **Événements à venir :** ajoutez un bloc par événement dans `evenements/evenements.js` (date, heure, lieu, titre,
   description). Les événements passés disparaissent d'eux-mêmes du site.
+- **Vidéos :** ajoutez un bloc par vidéo dans `videos/videos.js`, avec un lien YouTube (la vidéo s'affiche dans le
+  site et ne se charge qu'à la lecture) ou Facebook, ou un fichier MP4 court mis dans le dossier `videos`.
 - **Témoignages :** ajoutez un bloc par témoignage dans `temoignages/temoignages.js` (nom ou prénom, qui est la
   personne, ses mots en français et en anglais), avec la photo éventuelle dans le dossier `temoignages`.
   Uniquement avec l'accord de la personne.
