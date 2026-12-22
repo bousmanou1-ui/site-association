@@ -109,7 +109,13 @@ Le formulaire « Demande d'adhésion » envoie la demande (nom, téléphone, vil
 `cotisation` et `cotisation_en` quand il sera fixé par les statuts ; vide, le site dit qu'il sera communiqué
 lors de la demande.
 
-## 8. Mettre le site en ligne
+## 8. Partenariats avec les entreprises
+
+Le formulaire « Proposer un partenariat » (entreprise, secteur, contact, téléphone, ville, formes de partenariat
+qui l'intéressent, message) envoie la proposition au numéro `whatsapp` de `config.js`, ou par courriel si
+`courriel` est rempli.
+
+## 9. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 

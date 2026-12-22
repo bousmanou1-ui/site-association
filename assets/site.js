@@ -5,6 +5,16 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n18:'Companies',bz_h:'Companies: become partners for inclusion',bz_l:'AFIPH, which is being set up, is building its first partnerships. Your company can help it train people with disabilities in sought-after trades and open the doors to employment for them.',
+ bz_ap:'Host apprentices and trainees',bz_apd:'Open your workshops or offices for hands-on training, supervised together with us.',
+ bz_re:'Recruit',bz_red:'Offer jobs to trained people, with our support to adapt the workstation if needed.',
+ bz_fi:'Provide financial support',bz_fid:"Fund a workshop, a trade, learners' grants or the fitting-out of the centre.",
+ bz_ma:'Donate equipment',bz_mad:'Machines, tools, computers, furniture: your equipment can fit out our workshops.',
+ bz_co:'Share your expertise',bz_cod:"Your staff run a workshop, mentor our learners or support the association's management.",
+ bz_se:"Raise your teams' awareness",bz_sed:"Let's organise a session on disability and inclusion at work together.",
+ bz_gh:'What your company gains',bz_g1:'People trained in your trades, motivated and ready to work.',bz_g2:'A concrete social responsibility commitment, visible to your customers and teams.',bz_g3:'A partner who helps you welcome and integrate a person with a disability.',
+ bz_fh:'Propose a partnership',bz_fe:'Company *',bz_fs:'Business sector',bz_fn:'Your name and position *',bz_ft:'Phone or WhatsApp *',bz_fv:'Town',bz_fk:'What interests you',bz_fm:'Your message (optional)',bz_pv:'Your information is only used to follow up on your proposal.',
+ bz_ad:'Partnership settings',bz_aw:'WhatsApp number that receives proposals',bz_an:'Blank: the website uses the membership, newsletter or donation number.',
  n17:'Join',ad_h:'Become a member',ad_l:'AFIPH is being set up: now is the time to join its first members and build the training centre with us.',
  ad_w1:'Take real action',ad_w1d:'Take part in the association\'s decisions and projects.',ad_w2:'Join a network',ad_w2d:'Meet families, professionals and people committed to inclusion.',ad_w3:'Be the first to know',ad_w3d:'Follow the training sessions, workshops and the centre\'s progress closely.',
  ad_sh:'How to join',ad_s1:'Send your request using the form.',ad_s2:'We get back to you to introduce the association and its statutes.',ad_s3:'Your membership is recorded according to the rules set out in the statutes.',
@@ -75,6 +85,8 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ bzNeed:['Indiquez le nom de l\'entreprise, votre nom et votre téléphone.','Please give the company name, your name and your phone number.'],bzSoon:['Les propositions en ligne seront bientôt ouvertes. En attendant, utilisez la rubrique Contact.','Online proposals will open soon. In the meantime, please use the Contact section.'],
+ bzHead:['Bonjour AFIPH, notre entreprise souhaite étudier un partenariat avec vous.','Hello AFIPH, our company would like to discuss a partnership with you.'],bzLbl:{e:['Entreprise : ','Company: '],s:['Secteur : ','Sector: '],n:['Contact : ','Contact: '],t:['Téléphone : ','Phone: '],v:['Ville : ','Town: '],k:['Intérêts : ','Interests: '],m:['Message : ','Message: ']},bzSubj:['Proposition de partenariat','Partnership proposal'],
  adFee:['Cotisation : ','Membership fee: '],adFeeNo:['Le montant de la cotisation vous sera communiqué lors de votre demande.','The membership fee will be given to you when you apply.'],
  adWa:['Envoyer par WhatsApp','Send on WhatsApp'],adMl:['Envoyer par courriel','Send by email'],adSoon:['Les demandes d\'adhésion seront bientôt ouvertes en ligne. En attendant, parlez-en à un membre de l\'AFIPH.','Online membership requests will open soon. In the meantime, talk to an AFIPH member.'],
  adNeed:['Indiquez votre nom et votre numéro de téléphone.','Please give your name and phone number.'],adOpened:['WhatsApp s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your request: just send it.'],adMlOpened:['Votre messagerie s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.','Your email app opens with your request: just send it.'],
@@ -433,6 +445,27 @@ $('adForm').addEventListener('submit',e=>{
  const body=[t(M.adHead),'',t(M.adLbl.n)+n,t(M.adLbl.t)+tel,v?t(M.adLbl.v)+v:'',t(M.adLbl.p)+pr,mo?t(M.adLbl.m)+mo:''].filter((x,i)=>x||i===1).join('\n');
  if(via==='wa'&&adWa()){window.open('https://wa.me/'+adWa()+'?text='+encodeURIComponent(body),'_blank','noopener');$('adOut').textContent=t(M.adOpened)}
  else if(adMail()){location.href='mailto:'+encodeURIComponent(adMail())+'?subject='+encodeURIComponent(t(M.adSubj)+' – '+n)+'&body='+encodeURIComponent(body);$('adOut').textContent=t(M.adMlOpened)}
+});
+
+/* ---------- Partenariats entreprises ---------- */
+let BZCFG={};
+const bzWa=()=>waNum(C.whatsapp),bzMail=()=>(has(C.courriel)?C.courriel.trim():'');
+function renderBz(){
+ const w=bzWa(),m=bzMail();let h='';
+ if(w)h+=`<button type="submit" class="wa4" data-via="wa">${esc(t(M.adWa))}</button>`;
+ if(m)h+=`<button type="submit" class="ml2" data-via="ml">${esc(t(M.adMl))}</button>`;
+ $('bzSend').innerHTML=h;const o=$('bzOut');if(!h)o.textContent=t(M.bzSoon);else if(o.textContent===M.bzSoon[0]||o.textContent===M.bzSoon[1])o.textContent='';
+}
+redraws.push(renderBz);
+$('bzForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const via=(e.submitter&&e.submitter.dataset.via)||(bzWa()?'wa':'ml');
+ const g=id=>$(id).value.trim(),en=g('bzEnt'),n=g('bzNom'),tel=g('bzTel');
+ if(!en||!n||!tel){$('bzOut').textContent=t(M.bzNeed);$(!en?'bzEnt':!n?'bzNom':'bzTel').focus();return}
+ const ks=[...document.querySelectorAll('#bzForm .chk input:checked')].map(c=>c.nextElementSibling.textContent.trim()).join(', ');
+ const L2=M.bzLbl,body=[t(M.bzHead),'',t(L2.e)+en,g('bzSect')?t(L2.s)+g('bzSect'):'',t(L2.n)+n,t(L2.t)+tel,g('bzVille')?t(L2.v)+g('bzVille'):'',ks?t(L2.k)+ks:'',g('bzMsg')?t(L2.m)+g('bzMsg'):''].filter((x,i)=>x||i===1).join('\n');
+ if(via==='wa'&&bzWa()){window.open('https://wa.me/'+bzWa()+'?text='+encodeURIComponent(body),'_blank','noopener');$('bzOut').textContent=t(M.adOpened)}
+ else if(bzMail()){location.href='mailto:'+encodeURIComponent(bzMail())+'?subject='+encodeURIComponent(t(M.bzSubj)+' – '+en)+'&body='+encodeURIComponent(body);$('bzOut').textContent=t(M.adMlOpened)}
 });
 
 /* Langue de départ */

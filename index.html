@@ -28,7 +28,7 @@
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
   <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
+   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
   </nav>
   <div class="tools">
    <a class="donate" href="#dons" data-t="d_btn">Faire un don</a>
@@ -254,6 +254,51 @@
  </div>
 </section>
 
+<section class="band bzb" id="entreprises">
+ <div class="wrap">
+  <h2 data-t="bz_h">Entreprises : devenez partenaires de l'inclusion</h2>
+  <p class="lead" data-t="bz_l">L'AFIPH, en cours de création, construit ses premiers partenariats. Votre entreprise peut l'aider à former des personnes handicapées à des métiers recherchés, et à leur ouvrir les portes de l'emploi.</p>
+  <div class="ways">
+    <div class="way"><b data-t="bz_ap">Accueillir des apprentis et des stagiaires</b><span data-t="bz_apd">Ouvrez vos ateliers ou vos bureaux pour une formation pratique, encadrée avec nous.</span></div>
+    <div class="way"><b data-t="bz_re">Recruter</b><span data-t="bz_red">Offrez un emploi à des personnes formées, avec notre appui pour adapter le poste si besoin.</span></div>
+    <div class="way"><b data-t="bz_fi">Soutenir financièrement</b><span data-t="bz_fid">Financez un atelier, une filière, des bourses d'apprenants ou l'aménagement du centre.</span></div>
+    <div class="way"><b data-t="bz_ma">Donner du matériel</b><span data-t="bz_mad">Machines, outils, ordinateurs, mobilier : votre matériel peut équiper nos ateliers.</span></div>
+    <div class="way"><b data-t="bz_co">Partager vos compétences</b><span data-t="bz_cod">Vos salariés animent un atelier, conseillent nos apprenants ou appuient la gestion de l'association.</span></div>
+    <div class="way"><b data-t="bz_se">Sensibiliser vos équipes</b><span data-t="bz_sed">Organisons ensemble un temps d'échange sur le handicap et l'inclusion au travail.</span></div>
+  </div>
+  <div class="gains">
+   <h3 data-t="bz_gh">Ce que votre entreprise y gagne</h3>
+   <ul>
+    <li data-t="bz_g1">Des personnes formées à vos métiers, motivées et prêtes à travailler.</li>
+    <li data-t="bz_g2">Une démarche concrète de responsabilité sociale, visible auprès de vos clients et de vos équipes.</li>
+    <li data-t="bz_g3">Un partenaire qui vous accompagne pour accueillir et intégrer une personne handicapée.</li>
+   </ul>
+  </div>
+  <form class="bzf" id="bzForm" novalidate>
+   <h3 data-t="bz_fh">Proposer un partenariat</h3>
+   <div class="row2">
+    <label for="bzEnt"><span data-t="bz_fe">Entreprise *</span><input id="bzEnt" autocomplete="organization" maxlength="120" required></label>
+    <label for="bzSect"><span data-t="bz_fs">Secteur d'activité</span><input id="bzSect" maxlength="100"></label>
+    <label for="bzNom"><span data-t="bz_fn">Votre nom et fonction *</span><input id="bzNom" autocomplete="name" maxlength="120" required></label>
+    <label for="bzTel"><span data-t="bz_ft">Téléphone ou WhatsApp *</span><input id="bzTel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></label>
+    <label for="bzVille"><span data-t="bz_fv">Ville</span><input id="bzVille" autocomplete="address-level2" maxlength="80"></label>
+   </div>
+   <fieldset><legend data-t="bz_fk">Ce qui vous intéresse</legend><div class="chk">
+      <label><input type="checkbox" id="bzc_ap" value="ap"><span data-t="bz_ap">Accueillir des apprentis et des stagiaires</span></label>
+      <label><input type="checkbox" id="bzc_re" value="re"><span data-t="bz_re">Recruter</span></label>
+      <label><input type="checkbox" id="bzc_fi" value="fi"><span data-t="bz_fi">Soutenir financièrement</span></label>
+      <label><input type="checkbox" id="bzc_ma" value="ma"><span data-t="bz_ma">Donner du matériel</span></label>
+      <label><input type="checkbox" id="bzc_co" value="co"><span data-t="bz_co">Partager vos compétences</span></label>
+      <label><input type="checkbox" id="bzc_se" value="se"><span data-t="bz_se">Sensibiliser vos équipes</span></label>
+   </div></fieldset>
+   <label for="bzMsg"><span data-t="bz_fm">Votre message (facultatif)</span><textarea id="bzMsg" maxlength="1000"></textarea></label>
+   <div class="send" id="bzSend"></div>
+   <p class="tmsg" id="bzOut" role="status" aria-live="polite"></p>
+   <small data-t="bz_pv">Vos informations servent uniquement à donner suite à votre proposition.</small>
+  </form>
+ </div>
+</section>
+
 <section class="band help" id="soutenir">
  <div class="wrap">
   <h2 data-t="h_h">Nous soutenir</h2>
@@ -409,7 +454,7 @@
 <footer class="band">
  <div class="wrap">
   <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif en cours de création, selon la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
+  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#entreprises" data-t="n18">Entreprises</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
  </div>
 </footer>
 

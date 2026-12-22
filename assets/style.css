@@ -328,3 +328,29 @@ a.pt:hover{border-color:var(--ind2)}
 .adhf .send button{min-height:48px;padding:0 22px;border-radius:99px;border:0;font:700 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
 .adhf .wa4{background:#1f8f4e;color:#fff}.adhf .ml2{background:var(--ind2);color:#fff}
 .adhf small{color:var(--soft)}
+/* Partenariats entreprises */
+.bzb{background:var(--deep);color:#fff}
+.bzb h2,.bzb h3{color:#fff}.bzb .lead{color:#fff;opacity:.88}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.way{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 20px 22px;display:grid;gap:8px;align-content:start}
+.way b{font:800 1.15rem/1.3 "Baloo 2",sans-serif;color:var(--redsoft)}
+.way span{opacity:.9}
+.gains{margin:30px 0 0;padding:22px 24px;border-radius:20px;background:var(--red);color:#141a3a}
+.gains h3{margin:0 0 10px;color:#141a3a}
+.gains ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.bzf{margin-top:30px;background:var(--card);color:var(--ink);border-radius:24px;padding:24px;display:grid;gap:14px}
+.bzf h3{margin:0;color:var(--ink)}
+.bzf .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.bzf label{display:grid;gap:6px;font-weight:700}
+.bzf input,.bzf textarea{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 14px}
+.bzf textarea{min-height:90px}
+.bzf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.bzf legend{font-weight:700;margin-bottom:6px}
+.bzf .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.bzf .chk label{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.bzf .chk input{min-height:0;width:22px;height:22px;accent-color:var(--ind2);flex:none}
+.bzf .send{display:flex;flex-wrap:wrap;gap:10px}
+.bzf .send button{min-height:48px;padding:0 22px;border-radius:99px;border:0;font:700 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.bzf .wa4{background:#1f8f4e;color:#fff}.bzf .ml2{background:var(--ind2);color:#fff}
+.bzf .tmsg{color:var(--ink)}
+.bzf small{color:var(--soft)}
