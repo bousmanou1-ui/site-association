@@ -27,33 +27,35 @@
    <img src="assets/afiph-embleme.png" alt="" width="52" height="52">
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
-  <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#blog" data-t="n21">Blog</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#realisations" data-t="n19">Réalisations</a><a href="#boutique" data-t="n20">Boutique</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
-  </nav>
-  <div class="tools">
+  <nav class="prim" data-tl="navl" aria-label="Menu principal"><a href="#mission" data-t="nv1" data-g="mng1">L'association</a><a href="#centre" data-t="nv2" data-g="">Ateliers</a><a href="#actualites" data-t="nv3" data-g="mng2">Actualités</a><a href="#galerie" data-t="nv4" data-g="mng3">En images</a><a href="#soutenir" data-t="nv5" data-g="mng4">S'engager</a><a href="#contact" data-t="nv6" data-g="">Contact</a></nav>
+  <div class="hx">
    <a class="donate" href="#dons" data-t="d_btn">Faire un don</a>
-   <div class="tools" role="group" data-tl="langl" aria-label="Langue">
+   <div class="tools lg" role="group" data-tl="langl" aria-label="Langue">
     <button type="button" id="lfr" data-lang="fr" aria-pressed="true" lang="fr" aria-label="Français">FR</button>
     <button type="button" id="len" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
    </div>
-   <span class="sep"></span>
-   <div class="tools" role="group" data-tl="fsl" aria-label="Taille du texte">
-    <button type="button" id="fs1" data-fs="100%" aria-pressed="true" data-tl="fs1" aria-label="Texte normal">A</button>
-    <button type="button" id="fs2" data-fs="118%" aria-pressed="false" data-tl="fs2" aria-label="Texte grand">A+</button>
-    <button type="button" id="fs3" data-fs="135%" aria-pressed="false" data-tl="fs3" aria-label="Texte très grand">A++</button>
-   </div>
+   <button type="button" class="mbtn" id="mOpen" aria-haspopup="dialog" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span data-t="mn">Menu</span></button>
   </div>
  </div>
 </header>
+<dialog class="mnu" id="menu" data-tl="mnl" aria-label="Menu du site">
+ <div class="mtop"><b data-t="mn">Menu</b><button type="button" class="mx" id="mClose" data-t="mnx">Fermer</button></div>
+ <div class="mgr"><section><h3 data-t="mng1">L'association</h3><a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Nos ateliers</a><a href="#equipe" data-t="n8">Équipe</a></section><section><h3 data-t="mng2">Actualités</h3><a href="#actualites" data-t="n10">Actualités</a><a href="#blog" data-t="n21">Blog</a><a href="#evenements" data-t="n13">Événements</a><a href="#lettre" data-t="n16">Lettre d'info</a></section><section><h3 data-t="mng3">En images</h3><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#realisations" data-t="n19">Réalisations</a><a href="#temoignages" data-t="n11">Témoignages</a></section><section><h3 data-t="mng4">S'engager</h3><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#dons" data-t="d_btn">Faire un don</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#boutique" data-t="n20">Boutique</a></section><section><h3 data-t="mng5">Questions et contact</h3><a href="#faq" data-t="n12">FAQ</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a></section></div>
+ <div class="mset"><span data-t="fsz">Taille du texte</span><div class="tools fsz" role="group" data-tl="fsl" aria-label="Taille du texte">
+    <button type="button" id="fs1" data-fs="100%" aria-pressed="true" data-tl="fs1" aria-label="Texte normal">A</button>
+    <button type="button" id="fs2" data-fs="118%" aria-pressed="false" data-tl="fs2" aria-label="Texte grand">A+</button>
+    <button type="button" id="fs3" data-fs="135%" aria-pressed="false" data-tl="fs3" aria-label="Texte très grand">A++</button>
+   </div></div>
+</dialog>
 
 <main id="contenu">
 <section class="band hero" id="accueil">
  <div class="wrap">
   <div class="txt">
-   <span class="tag" data-t="tag">Association à but non lucratif · Cameroun</span>
-   <h1 data-t="h1">Un métier, un revenu, une place pour chacun</h1>
-   <p data-t="intro">Nous formons et accompagnons vers l'emploi les personnes sourdes, malentendantes, aveugles, malvoyantes ou à mobilité réduite, et nous agissons pour que les enfants handicapés ou vulnérables aillent à l'école avec les autres.</p>
-   <div class="btns"><a class="btn main" href="#soutenir" data-t="b1">Soutenir nos actions</a><a class="btn alt" href="#galerie" data-t="b2">Voir nos formations en images</a></div>
+   <span class="tag" data-t="tag">Association en cours de création · Cameroun</span>
+   <h1 data-t="h1">Apprendre ensemble, gagner en autonomie</h1>
+   <p data-t="intro">Dès sa création officielle, l'AFIPH proposera des ateliers de formation adaptés aux personnes sourdes ou malentendantes, aveugles ou malvoyantes, et à mobilité réduite. Elle défend aussi l'éducation inclusive des enfants handicapés ou vulnérables.</p>
+   <div class="btns"><a class="btn main" href="#soutenir" data-t="b1">Nous soutenir</a><a class="btn alt" href="#centre" data-t="b2">Découvrir nos ateliers</a></div>
   </div>
   <svg class="art" viewBox="0 0 600 540" role="img" data-tl="artl" aria-label="Illustration : un atelier de formation au lever du soleil, où apprennent une couturière en fauteuil roulant, deux personnes qui se parlent en langue des signes et une personne avec une canne blanche.">
    <defs>
@@ -78,7 +80,7 @@
     <path d="M122 244 L300 168 L478 244Z" fill="url(#rf)"/>
     <path d="M300 168 L478 244 L452 244 L300 180Z" fill="#b0650a"/>
     <rect x="200" y="196" width="200" height="34" rx="17" fill="#1d2f7a"/>
-    <text x="300" y="219" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="15" fill="#ffffff" data-t="sign">CENTRE DE FORMATION</text>
+    <text x="300" y="219" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="15" fill="#ffffff" data-t="sign">ATELIER AFIPH</text>
     <rect x="166" y="262" width="70" height="56" rx="8" fill="#2c46b8"/><rect x="166" y="262" width="70" height="12" rx="6" fill="#5a74df"/>
     <rect x="364" y="262" width="70" height="56" rx="8" fill="#2c46b8"/><rect x="364" y="262" width="70" height="12" rx="6" fill="#5a74df"/>
     <path d="M264 406V300a36 36 0 0 1 72 0v106Z" fill="#1d2f7a"/>
@@ -166,7 +168,7 @@
 <section class="band centre" id="centre">
  <div class="wrap">
   <div>
-   <h2 data-t="c_h">Le centre de formation aux métiers</h2>
+   <h2 data-t="c_h">Nos ateliers, puis un centre de formation</h2>
    <p data-t="c_p">Pour commencer, dès la création de l'association, nous proposerons des ateliers de formation adaptés à chaque handicap. À plus long terme, nous voulons créer un centre de formation aux métiers, qui fera l'objet d'une demande d'agrément auprès du ministère de l'Emploi et de la Formation professionnelle (MINEFOP). Locaux accessibles, interprètes en langue des signes, supports en braille et en gros caractères, petits groupes : tout est pensé pour que le handicap ne soit plus un obstacle à l'apprentissage.</p>
    <h3 data-t="c_f">Filières envisagées</h3>
    <ul class="trades" id="tradesList"></ul>
@@ -176,6 +178,15 @@
    <h3 data-t="c_r">Où en sommes-nous ?</h3>
    <ol class="road" id="roadList"></ol>
   </div>
+ </div>
+</section>
+
+<section class="band" id="equipe">
+ <div class="wrap">
+  <h2 data-t="t_h">Notre équipe</h2>
+  <p class="lead" data-t="t_l">Les membres du bureau et les personnes qui font vivre l'AFIPH au quotidien.</p>
+  <div class="team" id="teamGrid"></div>
+  <div class="empty2" id="teamEmpty"><p data-t="t_e">La présentation de notre équipe arrive bientôt.</p></div>
  </div>
 </section>
 
@@ -206,6 +217,28 @@
   <p class="lead" data-t="ev_ld">Formations, ateliers, rencontres et journées de sensibilisation : venez nous rencontrer.</p>
   <div class="evs" id="evGrid"></div>
   <div class="empty2" id="evEmpty"><p data-t="ev_e">Aucun événement n'est annoncé pour le moment. Revenez bientôt, ou suivez nos actualités.</p></div>
+ </div>
+</section>
+
+<section class="band nlb" id="lettre">
+ <div class="wrap">
+  <h2 data-t="nl_h">Lettre d'information</h2>
+  <p class="lead" data-t="nl_l">Régulièrement, les nouvelles de l'AFIPH : formations, événements, besoins et remerciements. Recevez-la sur WhatsApp ou lisez-la ici.</p>
+  <div class="nlgrid">
+   <div class="nlsub">
+    <h3 data-t="nl_sh">Recevoir la lettre</h3>
+    <label for="nlNomS"><span data-t="nl_sn">Votre nom (facultatif)</span><input id="nlNomS" maxlength="80" autocomplete="name"></label>
+    <label for="nlLang"><span data-t="nl_sl">Langue de la lettre</span><select id="nlLang"><option value="fr" data-t="nl_fr">Français</option><option value="en" data-t="nl_en">Anglais</option></select></label>
+    <div class="bt" id="nlBtns"></div>
+    <p class="tmsg" id="nlSubMsg" role="status" aria-live="polite"></p>
+    <small data-t="nl_pv">Votre numéro sert uniquement à vous envoyer la lettre. Pour vous désinscrire, répondez « STOP ».</small>
+   </div>
+   <div class="lets">
+    <h3 data-t="nl_ah">Lettres déjà parues</h3>
+    <div id="nlList" class="lets"></div>
+    <div class="empty2" id="nlEmpty"><p data-t="nl_e">La première lettre d'information paraîtra bientôt.</p></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -248,98 +281,12 @@
  </div>
 </section>
 
-<section class="band btb" id="boutique">
- <div class="wrap">
-  <h2 data-t="bt_h">La boutique des apprenants</h2>
-  <p class="lead" data-t="bt_l">Des produits faits main par nos apprenants. Chaque achat valorise leur travail et soutient leur formation.</p>
-  <div class="bts" id="btGrid"></div>
-  <div class="empty2" id="btEmpty"><p data-t="bt_e">La boutique ouvrira avec les premières productions de nos apprenants.</p></div>
-  <div class="cart" id="panier" hidden>
-   <h3 data-t="bt_ch">Votre panier</h3>
-   <ul id="cartList"></ul>
-   <div class="tot"><span data-t="bt_tt">Total indicatif</span><span id="cartTot"></span></div>
-   <div class="row2">
-    <label for="ctNom"><span data-t="bt_cu">Votre nom</span><input id="ctNom" autocomplete="name" maxlength="80"></label>
-    <label for="ctLieu"><span data-t="bt_cl">Ville et quartier</span><input id="ctLieu" autocomplete="address-level2" maxlength="120"></label>
-   </div>
-   <button type="button" class="go3" id="ctGo" data-t="bt_go">Commander sur WhatsApp</button>
-   <p class="tmsg" id="ctMsg" role="status" aria-live="polite"></p>
-   <small class="nt" data-t="bt_nt">Rien n'est payé en ligne. Après votre message, nous vous recontactons pour confirmer la disponibilité, la livraison ou le retrait, et le mode de paiement.</small>
-  </div>
- </div>
-</section>
-<a class="cartfab" id="cartFab" href="#panier" hidden><span data-t="bt_fab">Panier</span> <b id="cartN">0</b></a>
-
 <section class="band temb" id="temoignages">
  <div class="wrap">
   <h2 data-t="tm_h">Ils témoignent</h2>
   <p class="lead" data-t="tm_l">Apprenants, familles, formateurs et employeurs racontent ce que l'AFIPH a changé pour eux.</p>
   <div class="tems" id="temGrid"></div>
   <div class="empty2" id="temEmpty"><p data-t="tm_e">Les premiers témoignages de nos apprenants et de leurs familles seront publiés ici.</p></div>
- </div>
-</section>
-
-<section class="band" id="equipe">
- <div class="wrap">
-  <h2 data-t="t_h">Notre équipe</h2>
-  <p class="lead" data-t="t_l">Les membres du bureau et les personnes qui font vivre l'AFIPH au quotidien.</p>
-  <div class="team" id="teamGrid"></div>
-  <div class="empty2" id="teamEmpty"><p data-t="t_e">La présentation de notre équipe arrive bientôt.</p></div>
- </div>
-</section>
-
-<section class="band partners" id="partenaires">
- <div class="wrap">
-  <h2 data-t="r_h">Nos partenaires</h2>
-  <p class="lead" data-t="r_l">Les organisations qui soutiennent l'AFIPH, financièrement, techniquement ou par leur engagement.</p>
-  <div class="plist" id="partGrid"></div>
-  <div class="empty2" id="partEmpty"><p data-t="r_e">Votre organisation peut être parmi les premières à soutenir l'AFIPH.</p></div>
-  <a class="btn main" href="#contact" data-t="r_cta">Devenir partenaire</a>
- </div>
-</section>
-
-<section class="band bzb" id="entreprises">
- <div class="wrap">
-  <h2 data-t="bz_h">Entreprises : devenez partenaires de l'inclusion</h2>
-  <p class="lead" data-t="bz_l">L'AFIPH, en cours de création, construit ses premiers partenariats. Votre entreprise peut l'aider à former des personnes handicapées à des métiers recherchés, et à leur ouvrir les portes de l'emploi.</p>
-  <div class="ways">
-    <div class="way"><b data-t="bz_ap">Accueillir des apprentis et des stagiaires</b><span data-t="bz_apd">Ouvrez vos ateliers ou vos bureaux pour une formation pratique, encadrée avec nous.</span></div>
-    <div class="way"><b data-t="bz_re">Recruter</b><span data-t="bz_red">Offrez un emploi à des personnes formées, avec notre appui pour adapter le poste si besoin.</span></div>
-    <div class="way"><b data-t="bz_fi">Soutenir financièrement</b><span data-t="bz_fid">Financez un atelier, une filière, des bourses d'apprenants ou l'aménagement du centre.</span></div>
-    <div class="way"><b data-t="bz_ma">Donner du matériel</b><span data-t="bz_mad">Machines, outils, ordinateurs, mobilier : votre matériel peut équiper nos ateliers.</span></div>
-    <div class="way"><b data-t="bz_co">Partager vos compétences</b><span data-t="bz_cod">Vos salariés animent un atelier, conseillent nos apprenants ou appuient la gestion de l'association.</span></div>
-    <div class="way"><b data-t="bz_se">Sensibiliser vos équipes</b><span data-t="bz_sed">Organisons ensemble un temps d'échange sur le handicap et l'inclusion au travail.</span></div>
-  </div>
-  <div class="gains">
-   <h3 data-t="bz_gh">Ce que votre entreprise y gagne</h3>
-   <ul>
-    <li data-t="bz_g1">Des personnes formées à vos métiers, motivées et prêtes à travailler.</li>
-    <li data-t="bz_g2">Une démarche concrète de responsabilité sociale, visible auprès de vos clients et de vos équipes.</li>
-    <li data-t="bz_g3">Un partenaire qui vous accompagne pour accueillir et intégrer une personne handicapée.</li>
-   </ul>
-  </div>
-  <form class="bzf" id="bzForm" novalidate>
-   <h3 data-t="bz_fh">Proposer un partenariat</h3>
-   <div class="row2">
-    <label for="bzEnt"><span data-t="bz_fe">Entreprise *</span><input id="bzEnt" autocomplete="organization" maxlength="120" required></label>
-    <label for="bzSect"><span data-t="bz_fs">Secteur d'activité</span><input id="bzSect" maxlength="100"></label>
-    <label for="bzNom"><span data-t="bz_fn">Votre nom et fonction *</span><input id="bzNom" autocomplete="name" maxlength="120" required></label>
-    <label for="bzTel"><span data-t="bz_ft">Téléphone ou WhatsApp *</span><input id="bzTel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></label>
-    <label for="bzVille"><span data-t="bz_fv">Ville</span><input id="bzVille" autocomplete="address-level2" maxlength="80"></label>
-   </div>
-   <fieldset><legend data-t="bz_fk">Ce qui vous intéresse</legend><div class="chk">
-      <label><input type="checkbox" id="bzc_ap" value="ap"><span data-t="bz_ap">Accueillir des apprentis et des stagiaires</span></label>
-      <label><input type="checkbox" id="bzc_re" value="re"><span data-t="bz_re">Recruter</span></label>
-      <label><input type="checkbox" id="bzc_fi" value="fi"><span data-t="bz_fi">Soutenir financièrement</span></label>
-      <label><input type="checkbox" id="bzc_ma" value="ma"><span data-t="bz_ma">Donner du matériel</span></label>
-      <label><input type="checkbox" id="bzc_co" value="co"><span data-t="bz_co">Partager vos compétences</span></label>
-      <label><input type="checkbox" id="bzc_se" value="se"><span data-t="bz_se">Sensibiliser vos équipes</span></label>
-   </div></fieldset>
-   <label for="bzMsg"><span data-t="bz_fm">Votre message (facultatif)</span><textarea id="bzMsg" maxlength="1000"></textarea></label>
-   <div class="send" id="bzSend"></div>
-   <p class="tmsg" id="bzOut" role="status" aria-live="polite"></p>
-   <small data-t="bz_pv">Vos informations servent uniquement à donner suite à votre proposition.</small>
-  </form>
  </div>
 </section>
 
@@ -403,6 +350,83 @@
  </div>
 </section>
 
+<section class="band bzb" id="entreprises">
+ <div class="wrap">
+  <h2 data-t="bz_h">Entreprises : devenez partenaires de l'inclusion</h2>
+  <p class="lead" data-t="bz_l">L'AFIPH, en cours de création, construit ses premiers partenariats. Votre entreprise peut l'aider à former des personnes handicapées à des métiers recherchés, et à leur ouvrir les portes de l'emploi.</p>
+  <div class="ways">
+    <div class="way"><b data-t="bz_ap">Accueillir des apprentis et des stagiaires</b><span data-t="bz_apd">Ouvrez vos ateliers ou vos bureaux pour une formation pratique, encadrée avec nous.</span></div>
+    <div class="way"><b data-t="bz_re">Recruter</b><span data-t="bz_red">Offrez un emploi à des personnes formées, avec notre appui pour adapter le poste si besoin.</span></div>
+    <div class="way"><b data-t="bz_fi">Soutenir financièrement</b><span data-t="bz_fid">Financez un atelier, une filière, des bourses d'apprenants ou l'aménagement du centre.</span></div>
+    <div class="way"><b data-t="bz_ma">Donner du matériel</b><span data-t="bz_mad">Machines, outils, ordinateurs, mobilier : votre matériel peut équiper nos ateliers.</span></div>
+    <div class="way"><b data-t="bz_co">Partager vos compétences</b><span data-t="bz_cod">Vos salariés animent un atelier, conseillent nos apprenants ou appuient la gestion de l'association.</span></div>
+    <div class="way"><b data-t="bz_se">Sensibiliser vos équipes</b><span data-t="bz_sed">Organisons ensemble un temps d'échange sur le handicap et l'inclusion au travail.</span></div>
+  </div>
+  <div class="gains">
+   <h3 data-t="bz_gh">Ce que votre entreprise y gagne</h3>
+   <ul>
+    <li data-t="bz_g1">Des personnes formées à vos métiers, motivées et prêtes à travailler.</li>
+    <li data-t="bz_g2">Une démarche concrète de responsabilité sociale, visible auprès de vos clients et de vos équipes.</li>
+    <li data-t="bz_g3">Un partenaire qui vous accompagne pour accueillir et intégrer une personne handicapée.</li>
+   </ul>
+  </div>
+  <form class="bzf" id="bzForm" novalidate>
+   <h3 data-t="bz_fh">Proposer un partenariat</h3>
+   <div class="row2">
+    <label for="bzEnt"><span data-t="bz_fe">Entreprise *</span><input id="bzEnt" autocomplete="organization" maxlength="120" required></label>
+    <label for="bzSect"><span data-t="bz_fs">Secteur d'activité</span><input id="bzSect" maxlength="100"></label>
+    <label for="bzNom"><span data-t="bz_fn">Votre nom et fonction *</span><input id="bzNom" autocomplete="name" maxlength="120" required></label>
+    <label for="bzTel"><span data-t="bz_ft">Téléphone ou WhatsApp *</span><input id="bzTel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></label>
+    <label for="bzVille"><span data-t="bz_fv">Ville</span><input id="bzVille" autocomplete="address-level2" maxlength="80"></label>
+   </div>
+   <fieldset><legend data-t="bz_fk">Ce qui vous intéresse</legend><div class="chk">
+      <label><input type="checkbox" id="bzc_ap" value="ap"><span data-t="bz_ap">Accueillir des apprentis et des stagiaires</span></label>
+      <label><input type="checkbox" id="bzc_re" value="re"><span data-t="bz_re">Recruter</span></label>
+      <label><input type="checkbox" id="bzc_fi" value="fi"><span data-t="bz_fi">Soutenir financièrement</span></label>
+      <label><input type="checkbox" id="bzc_ma" value="ma"><span data-t="bz_ma">Donner du matériel</span></label>
+      <label><input type="checkbox" id="bzc_co" value="co"><span data-t="bz_co">Partager vos compétences</span></label>
+      <label><input type="checkbox" id="bzc_se" value="se"><span data-t="bz_se">Sensibiliser vos équipes</span></label>
+   </div></fieldset>
+   <label for="bzMsg"><span data-t="bz_fm">Votre message (facultatif)</span><textarea id="bzMsg" maxlength="1000"></textarea></label>
+   <div class="send" id="bzSend"></div>
+   <p class="tmsg" id="bzOut" role="status" aria-live="polite"></p>
+   <small data-t="bz_pv">Vos informations servent uniquement à donner suite à votre proposition.</small>
+  </form>
+ </div>
+</section>
+
+<section class="band partners" id="partenaires">
+ <div class="wrap">
+  <h2 data-t="r_h">Nos partenaires</h2>
+  <p class="lead" data-t="r_l">Les organisations qui soutiennent l'AFIPH, financièrement, techniquement ou par leur engagement.</p>
+  <div class="plist" id="partGrid"></div>
+  <div class="empty2" id="partEmpty"><p data-t="r_e">Votre organisation peut être parmi les premières à soutenir l'AFIPH.</p></div>
+  <a class="btn main" href="#contact" data-t="r_cta">Devenir partenaire</a>
+ </div>
+</section>
+
+<section class="band btb" id="boutique">
+ <div class="wrap">
+  <h2 data-t="bt_h">La boutique des apprenants</h2>
+  <p class="lead" data-t="bt_l">Des produits faits main par nos apprenants. Chaque achat valorise leur travail et soutient leur formation.</p>
+  <div class="bts" id="btGrid"></div>
+  <div class="empty2" id="btEmpty"><p data-t="bt_e">La boutique ouvrira avec les premières productions de nos apprenants.</p></div>
+  <div class="cart" id="panier" hidden>
+   <h3 data-t="bt_ch">Votre panier</h3>
+   <ul id="cartList"></ul>
+   <div class="tot"><span data-t="bt_tt">Total indicatif</span><span id="cartTot"></span></div>
+   <div class="row2">
+    <label for="ctNom"><span data-t="bt_cu">Votre nom</span><input id="ctNom" autocomplete="name" maxlength="80"></label>
+    <label for="ctLieu"><span data-t="bt_cl">Ville et quartier</span><input id="ctLieu" autocomplete="address-level2" maxlength="120"></label>
+   </div>
+   <button type="button" class="go3" id="ctGo" data-t="bt_go">Commander sur WhatsApp</button>
+   <p class="tmsg" id="ctMsg" role="status" aria-live="polite"></p>
+   <small class="nt" data-t="bt_nt">Rien n'est payé en ligne. Après votre message, nous vous recontactons pour confirmer la disponibilité, la livraison ou le retrait, et le mode de paiement.</small>
+  </div>
+ </div>
+</section>
+<a class="cartfab" id="cartFab" href="#panier" hidden><span data-t="bt_fab">Panier</span> <b id="cartN">0</b></a>
+
 <section class="band" id="faq">
  <div class="wrap">
   <h2 data-t="fq_h">Questions fréquentes</h2>
@@ -410,28 +434,6 @@
   <div class="faqs" id="faqGrid"></div>
   <div class="empty2" id="faqEmpty"><p data-t="fq_e">Les questions fréquentes seront bientôt publiées ici.</p></div>
   <p class="faqmore" data-t="fq_m">Vous ne trouvez pas votre réponse ? <a href="#contact">Écrivez-nous</a>.</p>
- </div>
-</section>
-
-<section class="band nlb" id="lettre">
- <div class="wrap">
-  <h2 data-t="nl_h">Lettre d'information</h2>
-  <p class="lead" data-t="nl_l">Régulièrement, les nouvelles de l'AFIPH : formations, événements, besoins et remerciements. Recevez-la sur WhatsApp ou lisez-la ici.</p>
-  <div class="nlgrid">
-   <div class="nlsub">
-    <h3 data-t="nl_sh">Recevoir la lettre</h3>
-    <label for="nlNomS"><span data-t="nl_sn">Votre nom (facultatif)</span><input id="nlNomS" maxlength="80" autocomplete="name"></label>
-    <label for="nlLang"><span data-t="nl_sl">Langue de la lettre</span><select id="nlLang"><option value="fr" data-t="nl_fr">Français</option><option value="en" data-t="nl_en">Anglais</option></select></label>
-    <div class="bt" id="nlBtns"></div>
-    <p class="tmsg" id="nlSubMsg" role="status" aria-live="polite"></p>
-    <small data-t="nl_pv">Votre numéro sert uniquement à vous envoyer la lettre. Pour vous désinscrire, répondez « STOP ».</small>
-   </div>
-   <div class="lets">
-    <h3 data-t="nl_ah">Lettres déjà parues</h3>
-    <div id="nlList" class="lets"></div>
-    <div class="empty2" id="nlEmpty"><p data-t="nl_e">La première lettre d'information paraîtra bientôt.</p></div>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -497,8 +499,8 @@
 <div class="pat" aria-hidden="true"></div>
 <footer class="band">
  <div class="wrap">
-  <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif en cours de création, selon la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#blog" data-t="n21">Blog</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#realisations" data-t="n19">Réalisations</a> · <a href="#boutique" data-t="n20">Boutique</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#entreprises" data-t="n18">Entreprises</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
+  <div class="fbrand"><div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif en cours de création, selon la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div><div class="fsoc" id="footSoc"></div></div>
+  <nav class="fcols" data-tl="mnl" aria-label="Plan du site"><div><h3 data-t="mng1">L'association</h3><a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#equipe" data-t="n8">Équipe</a></div><div><h3 data-t="mng2">Actualités</h3><a href="#actualites" data-t="n10">Actualités</a><a href="#blog" data-t="n21">Blog</a><a href="#evenements" data-t="n13">Événements</a><a href="#lettre" data-t="n16">Lettre d'info</a></div><div><h3 data-t="mng3">En images</h3><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#realisations" data-t="n19">Réalisations</a><a href="#temoignages" data-t="n11">Témoignages</a></div><div><h3 data-t="mng4">S'engager</h3><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#dons" data-t="d_btn">Faire un don</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#boutique" data-t="n20">Boutique</a></div><div><h3 data-t="mng5">Questions et contact</h3><a href="#faq" data-t="n12">FAQ</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a></div></nav>
  </div>
 </footer>
 
@@ -516,5 +518,6 @@
 <script src="equipe/equipe.js"></script>
 <script src="partenaires/partenaires.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/menu.js"></script>
 </body>
 </html>
