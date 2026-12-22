@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n13:'Events',ev_hd:'Upcoming events',ev_ld:'Training sessions, workshops, meetings and awareness days: come and meet us.',ev_e:'No events have been announced yet. Check back soon, or follow our news.',
+ ev_a:'Announce an event',ev_ap:'Past events disappear automatically for visitors. You still see them here, greyed out, so you can delete them or turn them into a news item.',ev_h1:'Time (optional)',ev_l1:'Place',
  n12:'FAQ',fq_h:'Frequently asked questions',fq_l:'Answers to the questions we are asked most often.',fq_e:'Frequently asked questions will be published here soon.',fq_m:'Can\'t find your answer? <a href="#contact">Write to us</a>.',
  fq_a:'Add a question',fq_qf:'Question in French',fq_qe:'Question in English',fq_rf:'Answer in French',fq_re:'Answer in English',
  n11:'Testimonials',tm_h:'In their own words',tm_l:'Trainees, families, trainers and employers tell what AFIPH has changed for them.',tm_e:'The first testimonials from our trainees and their families will be published here.',
@@ -59,6 +61,7 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ evPast:['Passé','Past'],evAt:['à ','at '],
  needQ:['Écrivez la question.','Please write the question.'],
  needQuote:['Écrivez le témoignage.','Please write the testimonial.'],
  dCopy:['Copier le numéro','Copy number'],dCopied:['Numéro copié','Number copied'],dSoon:['Numéro bientôt disponible.','Number coming soon.'],
@@ -297,6 +300,23 @@ const faqHTML=(p,i,img,ed)=>{
 /* ---------- FAQ : liste dans faq/faq.js ---------- */
 const FQ=byOrder((Array.isArray(window.FAQ)?window.FAQ:[]).filter(p=>p&&(p.qfr||p.qen)));
 redraws.push(()=>{$('faqGrid').innerHTML=FQ.map((p,i)=>faqHTML(p,i)).join('');$('faqEmpty').hidden=FQ.length>0});
+
+/* ---------- Événements à venir : affichage ---------- */
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const evHTML=(p,i,img,ed)=>{
+ const ti=(L==='en'?(p.title||p.titre):(p.titre||p.title))||'',tx=(L==='en'?(p.text||p.texte):(p.texte||p.text))||'';
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p.date||'');let cal='';
+ if(m){const d=new Date(+m[1],+m[2]-1,+m[3]),lc=L==='en'?'en-GB':'fr-FR';
+  cal=`<div class="cal" aria-hidden="true"><b>${esc(d.toLocaleDateString(lc,{month:'short'}).replace('.',''))}</b><span>${+m[3]}</span><small>${esc(d.toLocaleDateString(lc,{weekday:'short'}).replace('.',''))} ${m[1]}</small></div>`}
+ const past=(p.date||'')<todayStr();
+ const meta=[p.date?`<li><time datetime="${esc(p.date+(p.heure?'T'+p.heure:''))}">${esc(fmtDate(p.date))}${p.heure?' '+esc(t(M.evAt)+(L==='en'?p.heure:p.heure.replace(/^0(\d)/,'$1').replace(':',' h ')))  :''}</time></li>`:'',p.lieu?`<li>${esc(p.lieu)}</li>`:''].join('');
+ return `<article class="ev${past?' past':''}">${cal}<div>${past?`<span class="tag">${esc(t(M.evPast))}</span>`:''}<h3>${esc(ti)}</h3>${meta?`<ul>${meta}</ul>`:''}${tx?`<p class="tx">${esc(tx)}</p>`:''}${ed||''}</div></article>`;
+};
+const evSort=(a,all)=>{const td=todayStr();return (all?a:a.filter(p=>(p.date||'')>=td)).sort((x,y)=>String(x.date||'').localeCompare(String(y.date||''))||String(x.heure||'').localeCompare(String(y.heure||'')))};
+
+/* ---------- Événements à venir : liste dans evenements/evenements.js ---------- */
+const EVS=(Array.isArray(window.EVENEMENTS)?window.EVENEMENTS:[]).filter(p=>p&&(p.titre||p.title)&&p.date);
+redraws.push(()=>{const l=evSort(EVS.slice(),false);$('evGrid').innerHTML=l.map((p,i)=>evHTML(p,i)).join('');$('evEmpty').hidden=l.length>0});
 
 /* Langue de départ */
 let start='fr';

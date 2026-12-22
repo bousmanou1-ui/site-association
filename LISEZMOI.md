@@ -69,6 +69,8 @@ window.GALERIE = [
 - **Actualités :** ajoutez un bloc par nouvelle dans `actualites/actualites.js` (date, titre, texte, et leur
   traduction anglaise si vous l'avez), avec la photo éventuelle dans le dossier `actualites`. Les plus récentes
   s'affichent en premier ; un texte long se replie avec « Lire la suite ».
+- **Événements à venir :** ajoutez un bloc par événement dans `evenements/evenements.js` (date, heure, lieu, titre,
+  description). Les événements passés disparaissent d'eux-mêmes du site.
 - **Témoignages :** ajoutez un bloc par témoignage dans `temoignages/temoignages.js` (nom ou prénom, qui est la
   personne, ses mots en français et en anglais), avec la photo éventuelle dans le dossier `temoignages`.
   Uniquement avec l'accord de la personne.
