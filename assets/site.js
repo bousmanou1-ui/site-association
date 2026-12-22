@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n11:'Testimonials',m_h:'In their own words',m_l:'Trainees, families, trainers and employers tell what AFIPH has changed for them.',m_e:'The first testimonials from our trainees and their families will be published here.',
+ m_a:'Add a testimonial',m_ap:'Only add a testimonial with the person\'s consent for their words, name and photo. A first name alone is enough if they prefer.',m_n:'Name or first name',m_rf:'Who are they? (French)',m_re:'Who are they? (English)',m_p:'Photo (optional)',m_qf:'Their words in French',m_qe:'Their words in English',
  d_btn:'Donate',d_h:'Make a donation',d_l:'Your donation, however small, helps equip the workshops and train the first learners. It takes just a moment with Orange Money or MTN Mobile Money, from any phone.',
  d_ah:'After your donation',d_a:'Send us the confirmation message for the transaction: we will thank you and send you an AFIPH receipt.',d_wa:'Send on WhatsApp',
  d_sh:'Safe and secure',d_s:'Before confirming, check that the name displayed matches the one shown here. AFIPH will never ask for your PIN.',d_o:'For a bank transfer or a donation of equipment, <a href="#contact">contact us</a>.',
@@ -55,6 +57,7 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ needQuote:['Écrivez le témoignage.','Please write the testimonial.'],
  dCopy:['Copier le numéro','Copy number'],dCopied:['Numéro copié','Number copied'],dSoon:['Numéro bientôt disponible.','Number coming soon.'],
  dName:['Nom affiché : ','Displayed name: '],
  dSteps:{om:[['Composez ','#150#',' sur votre téléphone Orange.'],['Choisissez le transfert d\'argent.'],['Entrez le numéro ci-dessus, puis le montant de votre don.'],['Vérifiez le nom affiché, puis validez avec votre code secret.']],
@@ -270,6 +273,17 @@ $('payGrid').addEventListener('click',async e=>{
 });
 
 DON={om:C.dons_orange,omNom:C.dons_orange_nom,mtn:C.dons_mtn,mtnNom:C.dons_mtn_nom,wa:C.whatsapp};
+
+/* ---------- Témoignages : affichage ---------- */
+const temHTML=(p,i,img,ed)=>{
+ const q=(L==='en'?(p.qen||p.qfr):(p.qfr||p.qen))||'',role=(L==='en'?(p.en||p.fr):(p.fr||p.en))||'';
+ const av=img?`<img class="av" src="${esc(img)}" alt="">`:(p.nom?`<span class="av c${i%3}" aria-hidden="true">${esc(initials(p.nom))}</span>`:'');
+ return `<figure class="tem"><blockquote>${esc(q)}</blockquote><figcaption>${av}<span>${p.nom?`<b>${esc(p.nom)}</b>`:''}${role?`<small>${esc(role)}</small>`:''}</span></figcaption>${ed||''}</figure>`;
+};
+
+/* ---------- Témoignages : liste dans temoignages/temoignages.js ---------- */
+const TM=(Array.isArray(window.TEMOIGNAGES)?window.TEMOIGNAGES:[]).filter(p=>p&&(p.qfr||p.qen));
+redraws.push(()=>{$('temGrid').innerHTML=TM.map((p,i)=>temHTML(p,i,p.photo?fileSrc('temoignages',p.photo):'')).join('');$('temEmpty').hidden=TM.length>0});
 
 /* Langue de départ */
 let start='fr';

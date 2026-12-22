@@ -219,3 +219,13 @@ a.pt:hover{border-color:var(--ind2)}
 .dnote>div{background:var(--panel);border-radius:22px;padding:22px}
 .dnote p{margin:0 0 .6em}
 .dnote .wa{margin-top:6px}
+/* Témoignages */
+.temb{background:var(--panel)}
+.tems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.tem{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;display:grid;gap:16px;align-content:space-between;position:relative}
+.tem::before{content:"\201C";position:absolute;top:-6px;right:20px;font:800 5.5rem/1 "Baloo 2",sans-serif;color:var(--red);opacity:.85}
+.tem blockquote{margin:0;padding-right:36px;font-size:1.12rem;line-height:1.6;white-space:pre-line}
+.tem figcaption{display:flex;align-items:center;gap:14px}
+.tem .av{width:56px;height:56px;font-size:1.15rem;margin:0;flex:none}
+.tem figcaption span{display:grid}
+.tem figcaption small{color:var(--soft);font-size:.95rem}
