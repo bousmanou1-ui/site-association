@@ -44,9 +44,9 @@ const EN={
  artl:'Illustration: a sunny training workshop where a wheelchair user, a person with a white cane and two people talking in sign language are learning.',
  sign:'TRAINING CENTRE',
  factsl:'The association at a glance',
- f1t:'Law No. 90/053',f1:'Association declared under Cameroon\'s law on freedom of association.',
+ f1t:'Being set up',f1:'Association being registered under Cameroon\'s Law No. 90/053 on freedom of association.',
  f2t:'5 groups',f2:'Deaf, hard of hearing, blind, visually impaired people and people with reduced mobility.',
- f3t:'MINEFOP centre',f3:'A vocational training centre, in preparation, with an approval application.',
+ f3t:'MINEFOP centre',f3:'A vocational training centre, in preparation, for which approval will be sought.',
  f4t:'Non-profit',f4:'All resources go to training and inclusion activities.',
  m_h:'Our mission: independence through training',
  m_l:'In Cameroon, many people with disabilities have no training and no income, for lack of suitable places. We want to change that, with them and with their families.',
@@ -54,7 +54,7 @@ const EN={
  p_h:'The people we support',
  s_h:'Our programmes, from training to work',s_l:'A complete pathway, which each person follows at their own pace.',
  c_h:'The vocational training centre',
- c_p:'We are preparing to open a centre approved by the Ministry of Employment and Vocational Training (MINEFOP). Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
+ c_p:'We are preparing a vocational training centre, for which we will seek approval from the Ministry of Employment and Vocational Training (MINEFOP) once the association is officially established. Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
  c_f:'Planned trades',c_n:'Example trades, to be set according to local market needs and the approval.',c_r:'Where are we now?',
  g_h:'Our training and workshops in pictures',g_l:'Learners at work, workshops and training sessions of the association.',
  g_fl:'Filter photos',g_all:'All',g_for:'Training',g_ate:'Workshops',
@@ -64,9 +64,9 @@ const EN={
  boxl:'Enlarged photo',prev:'Previous photo',next:'Next photo',close:'Close',
  h_h:'Support us',h_p:'AFIPH is young: every contribution helps launch the first training courses.',
  k_h:'Contact us',k_p:'A question, a partnership idea, someone to refer to us? Write to us.',
- k_a:'Address',k_t:'Phone and WhatsApp',k_m:'Email',k_r:'Registration receipt',k_rv:'Number to be filled in, prefecture to be filled in',todo:'To be filled in',
+ k_a:'Address',k_t:'Phone and WhatsApp',k_m:'Email',k_r:'Registration receipt',k_rv:'Being obtained',todo:'To be filled in',
  q_n:'Your name',q_t:'Phone or email',q_o:'You are',q_o1:'A person with a disability or a relative',q_o2:'A donor or a partner',q_o3:'A company that is hiring',q_o4:'A volunteer',q_o5:'Other',q_m:'Your message',q_s:'Send message',
- ft:'Association for the Training and Inclusion of People with Disabilities. Non-profit association governed by Law No. 90/053 of 19 December 1990 (Cameroon).'
+ ft:'Association for the Training and Inclusion of People with Disabilities. Non-profit association being set up under Law No. 90/053 of 19 December 1990 (Cameroon).'
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
@@ -137,9 +137,9 @@ const steps=[
 ];
 const trades=[['Couture et stylisme','Tailoring and fashion'],['Coiffure et esthétique','Hairdressing and beauty'],['Informatique et bureautique','IT and office skills'],['Menuiserie','Carpentry'],['Cordonnerie','Shoemaking'],['Agriculture et maraîchage','Farming and market gardening'],['Vannerie et artisanat','Basketry and crafts'],['Restauration','Catering']];
 const road=[
- ['done',['Création de l\'association','Association founded'],['Déclaration en préfecture selon la loi n° 90/053.','Declared at the prefecture under Law No. 90/053.']],
- ['now',['Recherche de partenaires et de financements','Looking for partners and funding'],['Réponse aux appels à projets, rencontres avec les bailleurs.','Answering calls for proposals, meeting donors.']],
- ['',['Demande d\'agrément MINEFOP','MINEFOP approval application'],['Dossier du centre de formation aux métiers.','Application file for the vocational training centre.']],
+ ['now',['Création de l\'association','Setting up the association'],['Déclaration en préfecture selon la loi n° 90/053 : démarches en cours.','Registration at the prefecture under Law No. 90/053: in progress.']],
+ ['',['Recherche de partenaires et de financements','Looking for partners and funding'],['Réponse aux appels à projets, rencontres avec les bailleurs.','Answering calls for proposals, meeting donors.']],
+ ['',['Demande d\'agrément MINEFOP','MINEFOP approval application'],['Dossier du centre de formation aux métiers, une fois l\'association constituée.','Application for the vocational training centre, once the association is established.']],
  ['',['Aménagement des locaux et équipement','Fitting out premises and equipment'],['Ateliers accessibles et matériel adapté.','Accessible workshops and adapted equipment.']],
  ['',['Premières promotions','First intakes'],['Accueil des premiers apprenants.','Welcoming the first learners.']]
 ];

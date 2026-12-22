@@ -23,8 +23,8 @@ window.FAQ = [
     ordre: 2,
     qfr: "Le centre de formation est-il déjà ouvert ?",
     qen: "Is the training centre already open?",
-    rfr: "Pas encore. Le centre de formation aux métiers est en projet, avec une demande d'agrément auprès du ministère de l'Emploi et de la Formation professionnelle (MINEFOP). Nous annoncerons son ouverture dans la rubrique Actualités.",
-    ren: "Not yet. The vocational training centre is a project, with an application for approval to the Ministry of Employment and Vocational Training (MINEFOP). We will announce its opening in the News section."
+    rfr: "Pas encore. Le centre de formation aux métiers est en projet. Nous demanderons son agrément au ministère de l'Emploi et de la Formation professionnelle (MINEFOP) une fois l'association officiellement constituée, et nous annoncerons chaque étape dans la rubrique Actualités.",
+    ren: "Not yet. The vocational training centre is a project. We will apply for approval from the Ministry of Employment and Vocational Training (MINEFOP) once the association is officially established, and announce each step in the News section."
   },
   {
     ordre: 3,
@@ -56,9 +56,9 @@ window.FAQ = [
   },
   {
     ordre: 7,
-    qfr: "L'AFIPH est-elle une association officielle ?",
-    qen: "Is AFIPH an officially registered association?",
-    rfr: "Oui. L'AFIPH est une association à but non lucratif, déclarée selon la loi camerounaise n° 90/053 sur la liberté d'association. Toutes ses ressources vont aux actions de formation et d'inclusion.",
-    ren: "Yes. AFIPH is a non-profit association, registered under Cameroonian law no. 90/053 on freedom of association. All its resources go to training and inclusion work."
+    qfr: "L'AFIPH est-elle une association déclarée ?",
+    qen: "Is AFIPH a registered association?",
+    rfr: "Pas encore. L'AFIPH est en cours de création, selon la loi camerounaise n° 90/053 sur la liberté d'association : les démarches sont en cours et les documents officiels ne sont pas encore délivrés. Nous publierons le numéro de récépissé dès qu'il nous sera remis. L'AFIPH sera une association à but non lucratif : toutes ses ressources iront aux actions de formation et d'inclusion.",
+    ren: "Not yet. AFIPH is being set up under Cameroonian Law No. 90/053 on freedom of association: the process is under way and the official documents have not yet been issued. We will publish the registration receipt number as soon as we receive it. AFIPH will be a non-profit association: all its resources will go to training and inclusion work."
   },
 ];
