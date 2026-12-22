@@ -28,7 +28,7 @@
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
   <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
+   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
   </nav>
   <div class="tools">
    <a class="donate" href="#dons" data-t="d_btn">Faire un don</a>
@@ -262,6 +262,46 @@
  </div>
 </section>
 
+<section class="band adhb" id="adhesion">
+ <div class="wrap">
+  <h2 data-t="ad_h">Devenir membre</h2>
+  <p class="lead" data-t="ad_l">L'AFIPH est en cours de création : c'est le moment de rejoindre ses premiers membres et de construire avec nous le centre de formation.</p>
+  <div class="adhg">
+   <div>
+    <ul class="why">
+     <li><div><b data-t="ad_w1">Agir concrètement</b><span data-t="ad_w1d">Participer aux décisions et aux projets de l'association.</span></div></li>
+     <li><div><b data-t="ad_w2">Rejoindre un réseau</b><span data-t="ad_w2d">Rencontrer des familles, des professionnels et des personnes engagées pour l'inclusion.</span></div></li>
+     <li><div><b data-t="ad_w3">Être informé en premier</b><span data-t="ad_w3d">Suivre de près les formations, les ateliers et l'avancement du centre.</span></div></li>
+    </ul>
+    <h3 style="margin-top:26px" data-t="ad_sh">Comment adhérer ?</h3>
+    <ol class="steps3">
+     <li data-t="ad_s1">Envoyez votre demande avec le formulaire.</li>
+     <li data-t="ad_s2">Nous vous recontactons pour vous présenter l'association et ses statuts.</li>
+     <li data-t="ad_s3">Votre adhésion est enregistrée selon les règles prévues par les statuts.</li>
+    </ol>
+    <p class="fee" id="adFee"></p>
+   </div>
+   <form class="adhf" id="adForm" novalidate>
+    <h3 data-t="ad_fh">Demande d'adhésion</h3>
+    <label for="adNom"><span data-t="ad_fn">Nom et prénom *</span><input id="adNom" autocomplete="name" maxlength="100" required></label>
+    <label for="adTel"><span data-t="ad_ft">Téléphone ou WhatsApp *</span><input id="adTel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></label>
+    <label for="adVille"><span data-t="ad_fv">Ville</span><input id="adVille" autocomplete="address-level2" maxlength="80"></label>
+    <label for="adProfil"><span data-t="ad_fp">Vous êtes</span><select id="adProfil">
+     <option value="ph" data-t="ad_p1">Une personne handicapée</option>
+     <option value="fa" data-t="ad_p2">Un parent ou un proche</option>
+     <option value="pr" data-t="ad_p3">Un professionnel (santé, éducation, formation…)</option>
+     <option value="be" data-t="ad_p4">Un bénévole ou un sympathisant</option>
+     <option value="au" data-t="ad_p5">Autre</option>
+    </select></label>
+    <label for="adMsg"><span data-t="ad_fm">Un mot sur votre motivation (facultatif)</span><textarea id="adMsg" maxlength="800"></textarea></label>
+    <div class="send" id="adSend"></div>
+    <p class="tmsg" id="adOut" role="status" aria-live="polite"></p>
+    <small data-t="ad_pv">Vos informations servent uniquement à traiter votre demande d'adhésion.</small>
+   </form>
+  </div>
+ </div>
+</section>
+
 <section class="band dons" id="dons">
  <div class="wrap">
   <h2 data-t="d_h">Faire un don</h2>
@@ -369,7 +409,7 @@
 <footer class="band">
  <div class="wrap">
   <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif en cours de création, selon la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
+  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
  </div>
 </footer>
 

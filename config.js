@@ -19,6 +19,12 @@ window.SITE = {
   dons_mtn: "",
   dons_mtn_nom: "",
 
+  /* ADHÉSION : montant de la cotisation, en français et en anglais (ex. "5 000 FCFA par an").
+     Vide = « Le montant de la cotisation vous sera communiqué lors de votre demande. »
+     Les demandes arrivent sur le numéro « whatsapp » (et par courriel si « courriel » est rempli). */
+  cotisation: "",
+  cotisation_en: "",
+
   /* ADRESSE DU SITE, pour les boutons « Partager » (ex. "https://www.afiph.cm"). Vide = adresse de la page ouverte. */
   adresse_site: "",
 

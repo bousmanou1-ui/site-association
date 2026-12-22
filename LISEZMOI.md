@@ -102,7 +102,14 @@ elle que partagent les boutons « Partager sur WhatsApp / Facebook ».
 - **Envoi :** collez le texte de la lettre dans votre chaîne ou vos listes de diffusion WhatsApp, ou dans un courriel.
 - **Archive :** ajoutez chaque lettre parue dans `lettres/lettres.js` pour qu'elle reste lisible sur le site.
 
-## 7. Mettre le site en ligne
+## 7. Adhésion
+
+Le formulaire « Demande d'adhésion » envoie la demande (nom, téléphone, ville, profil, motivation) au numéro
+`whatsapp` de `config.js`, ou par courriel si `courriel` est rempli. Indiquez le montant de la cotisation dans
+`cotisation` et `cotisation_en` quand il sera fixé par les statuts ; vide, le site dit qu'il sera communiqué
+lors de la demande.
+
+## 8. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 

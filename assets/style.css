@@ -43,6 +43,7 @@ nav a:hover{background:var(--panel)}
 .tools button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
 .tools .sep{width:6px}
 nav{order:3;width:100%;margin-left:-11px}
+@media(min-width:781px){nav{flex-wrap:wrap;overflow:visible;row-gap:0}html{scroll-padding-top:176px}}
 @media(max-width:780px){header{position:static}html{scroll-padding-top:12px}}
 
 /* Accueil */
@@ -306,3 +307,24 @@ a.pt:hover{border-color:var(--ind2)}
 .let .acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 18px}
 .let .acts a,.let .acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .95rem "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer}
 .let .ed2{padding:0 20px 18px}
+/* Adhésion */
+.adhb{background:linear-gradient(180deg,var(--panel),var(--bg))}
+.adhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;margin-top:28px;align-items:start}
+.why{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.why li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.why li::before{content:"";width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 20%,transparent)}
+.why b{display:block}.why span{color:var(--soft)}
+.steps3{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps3 li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.steps3 li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ind2);color:#fff;font:800 1.1rem "Baloo 2",sans-serif}
+.fee{margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--card);border:2px dashed var(--red)}
+.fee b{color:var(--ink)}
+.adhf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px}
+.adhf h3{margin:0}
+.adhf label{display:grid;gap:6px;font-weight:700}
+.adhf input,.adhf select,.adhf textarea{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 14px}
+.adhf textarea{min-height:90px}
+.adhf .send{display:flex;flex-wrap:wrap;gap:10px}
+.adhf .send button{min-height:48px;padding:0 22px;border-radius:99px;border:0;font:700 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.adhf .wa4{background:#1f8f4e;color:#fff}.adhf .ml2{background:var(--ind2);color:#fff}
+.adhf small{color:var(--soft)}

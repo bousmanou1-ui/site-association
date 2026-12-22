@@ -5,6 +5,11 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n17:'Join',ad_h:'Become a member',ad_l:'AFIPH is being set up: now is the time to join its first members and build the training centre with us.',
+ ad_w1:'Take real action',ad_w1d:'Take part in the association\'s decisions and projects.',ad_w2:'Join a network',ad_w2d:'Meet families, professionals and people committed to inclusion.',ad_w3:'Be the first to know',ad_w3d:'Follow the training sessions, workshops and the centre\'s progress closely.',
+ ad_sh:'How to join',ad_s1:'Send your request using the form.',ad_s2:'We get back to you to introduce the association and its statutes.',ad_s3:'Your membership is recorded according to the rules set out in the statutes.',
+ ad_fh:'Membership request',ad_fn:'Full name *',ad_ft:'Phone or WhatsApp *',ad_fv:'Town',ad_fp:'You are',ad_p1:'A person with a disability',ad_p2:'A parent or relative',ad_p3:'A professional (health, education, training…)',ad_p4:'A volunteer or supporter',ad_p5:'Other',ad_fm:'A few words on your motivation (optional)',ad_pv:'Your information is only used to process your membership request.',
+ ad_a:'Membership settings',ad_ap:'Leave the fee blank until it is set: the website will say it will be given when people apply.',ad_cf:'Fee, in French (e.g. "5 000 FCFA par an")',ad_ce:'Fee, in English',ad_cw:'WhatsApp number that receives requests',
  n16:'Newsletter',nl_h:'Newsletter',nl_l:'Regular news from AFIPH: training, events, needs and thanks. Get it on WhatsApp or read it here.',
  nl_sh:'Get the newsletter',nl_sn:'Your name (optional)',nl_sl:'Newsletter language',nl_fr:'French',nl_en:'English',nl_pv:'Your number is only used to send you the newsletter. To unsubscribe, reply "STOP".',
  nl_ah:'Past issues',nl_e:'The first newsletter will be published soon.',
@@ -70,6 +75,10 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ adFee:['Cotisation : ','Membership fee: '],adFeeNo:['Le montant de la cotisation vous sera communiqué lors de votre demande.','The membership fee will be given to you when you apply.'],
+ adWa:['Envoyer par WhatsApp','Send on WhatsApp'],adMl:['Envoyer par courriel','Send by email'],adSoon:['Les demandes d\'adhésion seront bientôt ouvertes en ligne. En attendant, parlez-en à un membre de l\'AFIPH.','Online membership requests will open soon. In the meantime, talk to an AFIPH member.'],
+ adNeed:['Indiquez votre nom et votre numéro de téléphone.','Please give your name and phone number.'],adOpened:['WhatsApp s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your request: just send it.'],adMlOpened:['Votre messagerie s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.','Your email app opens with your request: just send it.'],
+ adHead:['Bonjour AFIPH, je souhaite devenir membre de l\'association.','Hello AFIPH, I would like to become a member of the association.'],adLbl:{n:['Nom : ','Name: '],t:['Téléphone : ','Phone: '],v:['Ville : ','Town: '],p:['Profil : ','Profile: '],m:['Motivation : ','Motivation: ']},adSubj:['Demande d\'adhésion','Membership request'],adCfgOk:['Réglages enregistrés.','Settings saved.'],
  nlWa:['S\'inscrire par WhatsApp','Sign up on WhatsApp'],nlCh:['Rejoindre la chaîne WhatsApp','Join the WhatsApp channel'],nlMl:['S\'inscrire par courriel','Sign up by email'],
  nlSoon:['Les inscriptions ouvriront très bientôt. En attendant, suivez nos actualités sur ce site.','Sign-ups will open very soon. In the meantime, follow our news on this website.'],
  nlReq:['Bonjour AFIPH, je souhaite recevoir votre lettre d\'information','Hello AFIPH, I would like to receive your newsletter'],nlIn:[' en ',' in '],nlLangs:{fr:['français','French'],en:['anglais','English']},nlName:['Nom : ','Name: '],
@@ -402,6 +411,29 @@ $('nlList').addEventListener('click',async e=>{const b=e.target.closest('[data-c
 /* ---------- Lettre d'information : lettres/lettres.js ---------- */
 const NL=nlSort((Array.isArray(window.LETTRES)?window.LETTRES:[]).filter(p=>p&&(p.titre||p.title)));
 redraws.push(()=>{NLSHOWN=NL;$('nlList').innerHTML=NL.map((p,i)=>nlHTML(p,i)).join('');$('nlEmpty').hidden=NL.length>0});
+
+/* ---------- Adhésion ---------- */
+let ADCFG={};
+const adWa=()=>waNum(C.whatsapp),adMail=()=>(has(C.courriel)?C.courriel.trim():'');
+function renderAdh(){
+ const f=(L==='en'?(C.cotisation_en||C.cotisation):(C.cotisation||C.cotisation_en))||'';
+ $('adFee').innerHTML=f?`<b>${esc(t(M.adFee))}</b>${esc(f)}`:esc(t(M.adFeeNo));
+ const w=adWa(),m=adMail();let h='';
+ if(w)h+=`<button type="submit" class="wa4" data-via="wa">${esc(t(M.adWa))}</button>`;
+ if(m)h+=`<button type="submit" class="ml2" data-via="ml">${esc(t(M.adMl))}</button>`;
+ $('adSend').innerHTML=h;if(!h)$('adOut').textContent=t(M.adSoon);else if($('adOut').textContent===t(['Les demandes d\'adhésion seront bientôt ouvertes en ligne. En attendant, parlez-en à un membre de l\'AFIPH.','Online membership requests will open soon. In the meantime, talk to an AFIPH member.']))$('adOut').textContent='';
+}
+redraws.push(renderAdh);
+$('adForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const via=(e.submitter&&e.submitter.dataset.via)||(adWa()?'wa':'ml');
+ const n=$('adNom').value.trim(),tel=$('adTel').value.trim();
+ if(!n||!tel){$('adOut').textContent=t(M.adNeed);$(n?'adTel':'adNom').focus();return}
+ const sel=$('adProfil'),pr=sel.options[sel.selectedIndex].textContent.trim(),v=$('adVille').value.trim(),mo=$('adMsg').value.trim();
+ const body=[t(M.adHead),'',t(M.adLbl.n)+n,t(M.adLbl.t)+tel,v?t(M.adLbl.v)+v:'',t(M.adLbl.p)+pr,mo?t(M.adLbl.m)+mo:''].filter((x,i)=>x||i===1).join('\n');
+ if(via==='wa'&&adWa()){window.open('https://wa.me/'+adWa()+'?text='+encodeURIComponent(body),'_blank','noopener');$('adOut').textContent=t(M.adOpened)}
+ else if(adMail()){location.href='mailto:'+encodeURIComponent(adMail())+'?subject='+encodeURIComponent(t(M.adSubj)+' – '+n)+'&body='+encodeURIComponent(body);$('adOut').textContent=t(M.adMlOpened)}
+});
 
 /* Langue de départ */
 let start='fr';
