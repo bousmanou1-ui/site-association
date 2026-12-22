@@ -73,6 +73,9 @@ window.GALERIE = [
   description). Les événements passés disparaissent d'eux-mêmes du site.
 - **Vidéos :** ajoutez un bloc par vidéo dans `videos/videos.js`, avec un lien YouTube (la vidéo s'affiche dans le
   site et ne se charge qu'à la lecture) ou Facebook, ou un fichier MP4 court mis dans le dossier `videos`.
+- **Boutique :** mettez les photos dans le dossier `boutique` et ajoutez un bloc par produit dans `boutique/boutique.js`
+  (nom, prix en FCFA, filière, statut disponible / sur commande / épuisé). Les commandes arrivent par WhatsApp
+  sur le numéro « whatsapp » de config.js ; rien n'est payé en ligne.
 - **Réalisations des apprenants :** mettez les photos dans le dossier `realisations` et ajoutez un bloc par œuvre
   dans `realisations/realisations.js` (titre, filière, prénom, « commande » pour afficher un bouton WhatsApp).
 - **Témoignages :** ajoutez un bloc par témoignage dans `temoignages/temoignages.js` (nom ou prénom, qui est la

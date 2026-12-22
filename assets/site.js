@@ -5,6 +5,9 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n20:'Shop',bt_h:'Our learners\' shop',bt_l:'Handmade products by our learners. Every purchase values their work and supports their training.',bt_e:'The shop will open with our learners\' first products.',
+ bt_ch:'Your basket',bt_tt:'Estimated total',bt_cu:'Your name',bt_cl:'Town and district',bt_go:'Order on WhatsApp',bt_nt:'Nothing is paid online. After your message, we will contact you to confirm availability, delivery or collection, and payment method.',bt_fab:'Basket',
+ bt_a:'Add a product',bt_ap:'A square, sharp photo taken in daylight shows the product at its best. Leave the price blank to show "Price on request".',bt_nf:'Product name in French',bt_ne:'Name in English',bt_px:'Price in FCFA',bt_st:'Availability',bt_s1:'Available',bt_s2:'Made to order',bt_s3:'Sold out',bt_cw:'Orders',bt_cn:'WhatsApp number that receives orders',
  n19:'Learners\' work',rz_h:'Our learners\' work',rz_l:'Clothes, furniture, crafts, hairstyles, IT projects: our learners\' skills, in pictures.',rz_fl:'Filter by trade',rz_e:'Our learners\' first pieces of work will be shown here as soon as training starts.',
  rz_a:'Add a piece of work',rz_ap:'A sharp photo, taken in daylight against a plain background, shows the piece at its best. Ask the learner\'s consent before publishing their work and first name.',rz_p:'Photo *',rz_t:'Trade',rz_b:'Learner\'s first name (optional)',rz_o:'Available to order?',rz_no:'No',rz_yes:'Yes',rz_df:'Description in French (optional)',rz_de:'Description in English (optional)',
  n18:'Companies',bz_h:'Companies: become partners for inclusion',bz_l:'AFIPH, which is being set up, is building its first partnerships. Your company can help it train people with disabilities in sought-after trades and open the doors to employment for them.',
@@ -87,6 +90,9 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ btSt:{ok:['Disponible','Available'],oc:['Sur commande','Made to order'],so:['Épuisé','Sold out']},btAsk:['Prix sur demande','Price on request'],btAdd:['Ajouter au panier','Add to basket'],btIn:['Dans le panier ✓','In basket ✓'],btOut:['Épuisé','Sold out'],
+ btLess:['Retirer un','Remove one'],btMore:['Ajouter un','Add one'],btOrder:['Bonjour AFIPH, je souhaite commander :','Hello AFIPH, I would like to order:'],btTotal:['Total indicatif : ','Estimated total: '],btAskP:['prix à confirmer','price to be confirmed'],btName:['Nom : ','Name: '],btPlace:['Ville et quartier : ','Town and district: '],
+ btOpened:['WhatsApp s\'ouvre avec votre commande : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your order: just send it.'],btSoon:['Les commandes en ligne ouvriront bientôt.','Online orders will open soon.'],btEmptyC:['Votre panier est vide.','Your basket is empty.'],btCfgOk:['Numéro enregistré.','Number saved.'],btNeedPh:['Ajoutez une photo du produit.','Please add a photo of the product.'],
  rzAll:['Toutes','All'],rzOther:['Autre','Other'],rzBy:['Réalisé par ','Made by '],rzOrder:['Commander sur WhatsApp','Order on WhatsApp'],rzOrderMsg:['Bonjour AFIPH, je suis intéressé(e) par cette réalisation de vos apprenants : ','Hello AFIPH, I am interested in this piece made by your learners: '],
  rzNeedPh:['Ajoutez une photo de la réalisation.','Please add a photo of the piece.'],rzZoom:['Voir la photo en grand : ','View the full-size photo: '],
  bzNeed:['Indiquez le nom de l\'entreprise, votre nom et votre téléphone.','Please give the company name, your name and your phone number.'],bzSoon:['Les propositions en ligne seront bientôt ouvertes. En attendant, utilisez la rubrique Contact.','Online proposals will open soon. In the meantime, please use the Contact section.'],
@@ -494,6 +500,50 @@ redraws.push(rzFillSel);
 const RZ=(Array.isArray(window.REALISATIONS)?window.REALISATIONS:[]).filter(p=>p&&(p.titre||p.title)&&p.photo).map((p,i)=>({...p,filiere:p.filiere??'x',at:-i}));
 redraws.push(()=>{const l=rzSort(RZ.slice());$('rzGrid').innerHTML=l.map((p,i)=>rzHTML(p,i,fileSrc('realisations',p.photo))).join('');$('rzEmpty').hidden=RZ.length>0});
 $('rzFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;RZF=b.dataset.f;redraws.forEach(f=>f())});
+
+/* ---------- Boutique ---------- */
+let BTCFG={},BTALL=[],CART={},CARTVIS=false;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{CARTVIS=es[0].isIntersecting;$('cartFab').hidden=CARTVIS||$('panier').hidden}).observe($('panier'));
+try{CART=JSON.parse(localStorage.getItem('afiph_panier')||'{}')||{}}catch(e){CART={}}
+const saveCart=()=>{try{localStorage.setItem('afiph_panier',JSON.stringify(CART))}catch(e){}};
+const btWa=()=>waNum(C.whatsapp);
+const fcfa=n=>{try{return new Intl.NumberFormat(L==='en'?'en-GB':'fr-FR').format(n)+' FCFA'}catch(e){return n+' FCFA'}};
+const btName=p=>(L==='en'?(p.name||p.nom):(p.nom||p.name))||'';
+function btFillSel(){const s=document.getElementById('btTr');if(!s)return;const v=s.value;s.innerHTML=trades.map((x,i)=>`<option value="${i}">${esc(t(x))}</option>`).join('')+`<option value="x">${esc(t(M.rzOther))}</option>`;if(v)s.value=v}
+const btHTML=(p,i,img,ed)=>{
+ const nm=btName(p),ds=(L==='en'?(p.en||p.fr):(p.fr||p.en))||'',st=M.btSt[p.statut]?p.statut:'ok',px=+p.prix>0;
+ const inc=CART[p.id];
+ return `<article class="pr"><div class="ph">${img?`<img src="${esc(img)}" alt="${esc(nm)}" loading="lazy">`:''}<span class="st s-${st}">${esc(t(M.btSt[st]))}</span></div><div class="in"><span class="tr">${esc(rzTrade(p.filiere))}</span><b>${esc(nm)}</b><span class="pz${px?'':' ask'}">${px?esc(fcfa(+p.prix)):esc(t(M.btAsk))}</span>${ds?`<p>${esc(ds)}</p>`:''}<button type="button" class="add${inc?' in-cart':''}" data-add="${esc(p.id)}"${st==='so'?' disabled':''}>${esc(st==='so'?t(M.btOut):inc?t(M.btIn):t(M.btAdd))}</button>${ed||''}</div></article>`;
+};
+function renderCart(){
+ const ids=Object.keys(CART).filter(id=>CART[id]>0&&BTALL.some(p=>p.id===id));
+ const n=ids.reduce((a,id)=>a+CART[id],0);
+ $('panier').hidden=!ids.length;$('cartFab').hidden=!ids.length||CARTVIS;$('cartN').textContent=n;
+ let tot=0,ask=false;
+ $('cartList').innerHTML=ids.map(id=>{const p=BTALL.find(x=>x.id===id),q=CART[id],px=+p.prix>0;if(px)tot+=q*p.prix;else ask=true;
+  return `<li><span>${esc(btName(p))}<small>${px?esc(fcfa(+p.prix)):esc(t(M.btAsk))}</small></span><span class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="${esc(t(M.btLess)+' – '+btName(p))}">−</button><span>${q}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="${esc(t(M.btMore)+' – '+btName(p))}">+</button></span><b>${px?esc(fcfa(q*p.prix)):'—'}</b></li>`}).join('');
+ $('cartTot').textContent=tot?fcfa(tot)+(ask?' + '+t(M.btAskP):''):t(M.btAskP);
+ $('ctGo').disabled=!btWa();if(!btWa()&&ids.length)$('ctMsg').textContent=t(M.btSoon);
+}
+function btClick(e){
+ const a=e.target.closest('[data-add]');if(a&&!a.disabled){const id=a.dataset.add;CART[id]=(CART[id]||0)+1;saveCart();redraws.forEach(f=>f());return}
+ const q=e.target.closest('[data-q]');if(q){const id=q.dataset.q;CART[id]=Math.max(0,(CART[id]||0)+(+q.dataset.d));if(!CART[id])delete CART[id];saveCart();redraws.forEach(f=>f());const b=document.querySelector(`[data-q="${CSS.escape(id)}"][data-d="${q.dataset.d}"]`);if(b)b.focus();else $('ctNom').focus()}
+}
+$('btGrid').addEventListener('click',btClick);$('cartList').addEventListener('click',btClick);
+$('ctGo').addEventListener('click',()=>{
+ const ids=Object.keys(CART).filter(id=>CART[id]>0&&BTALL.some(p=>p.id===id));if(!ids.length){$('ctMsg').textContent=t(M.btEmptyC);return}
+ const w=btWa();if(!w){$('ctMsg').textContent=t(M.btSoon);return}
+ let tot=0,ask=false;
+ const lines=ids.map(id=>{const p=BTALL.find(x=>x.id===id),q=CART[id],px=+p.prix>0;if(px)tot+=q*p.prix;else ask=true;return `• ${q} × ${btName(p)}${px?' – '+fcfa(q*p.prix):' ('+t(M.btAskP)+')'}`});
+ const nm=$('ctNom').value.trim(),lc=$('ctLieu').value.trim();
+ const body=[t(M.btOrder),...lines,'',t(M.btTotal)+(tot?fcfa(tot)+(ask?' + '+t(M.btAskP):''):t(M.btAskP)),nm?t(M.btName)+nm:'',lc?t(M.btPlace)+lc:''].filter(Boolean).join('\n');
+ window.open('https://wa.me/'+w+'?text='+encodeURIComponent(body),'_blank','noopener');$('ctMsg').textContent=t(M.btOpened);
+});
+redraws.push(btFillSel,renderCart);
+
+/* ---------- Boutique : liste dans boutique/boutique.js ---------- */
+BTALL=(Array.isArray(window.BOUTIQUE)?window.BOUTIQUE:[]).filter(p=>p&&(p.nom||p.name)&&p.photo).map((p,i)=>({...p,id:p.id||('p'+i+'-'+String(p.nom||p.name).replace(/\W+/g,'').slice(0,20)),filiere:p.filiere??'x',statut:p.statut||'ok'}));
+redraws.unshift(()=>{const o={ok:0,oc:1,so:2};const l=BTALL.slice().sort((x,y)=>(o[x.statut]||0)-(o[y.statut]||0));$('btGrid').innerHTML=l.map((p,i)=>btHTML(p,i,fileSrc('boutique',p.photo))).join('');$('btEmpty').hidden=BTALL.length>0});
 
 /* Langue de départ */
 let start='fr';

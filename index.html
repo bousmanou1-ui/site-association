@@ -28,7 +28,7 @@
    <span class="cfg-nom" data-t="name">AFIPH</span>
   </a>
   <nav data-tl="navl" aria-label="Menu principal">
-   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#realisations" data-t="n19">Réalisations</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
+   <a href="#mission" data-t="n1">Mission</a><a href="#publics" data-t="n2">Publics</a><a href="#programmes" data-t="n3">Programmes</a><a href="#centre" data-t="n4">Le centre</a><a href="#actualites" data-t="n10">Actualités</a><a href="#evenements" data-t="n13">Événements</a><a href="#galerie" data-t="n5">Photos</a><a href="#videos" data-t="n14">Vidéos</a><a href="#realisations" data-t="n19">Réalisations</a><a href="#boutique" data-t="n20">Boutique</a><a href="#temoignages" data-t="n11">Témoignages</a><a href="#equipe" data-t="n8">Équipe</a><a href="#partenaires" data-t="n9">Partenaires</a><a href="#entreprises" data-t="n18">Entreprises</a><a href="#soutenir" data-t="n6">Nous soutenir</a><a href="#adhesion" data-t="n17">Adhérer</a><a href="#faq" data-t="n12">FAQ</a><a href="#lettre" data-t="n16">Lettre d'info</a><a href="#reseaux" data-t="n15">Suivez-nous</a><a href="#contact" data-t="n7">Contact</a>
   </nav>
   <div class="tools">
    <a class="donate" href="#dons" data-t="d_btn">Faire un don</a>
@@ -235,6 +235,28 @@
   <div class="empty2" id="rzEmpty"><p data-t="rz_e">Les premières réalisations de nos apprenants seront présentées ici dès le lancement des formations.</p></div>
  </div>
 </section>
+
+<section class="band btb" id="boutique">
+ <div class="wrap">
+  <h2 data-t="bt_h">La boutique des apprenants</h2>
+  <p class="lead" data-t="bt_l">Des produits faits main par nos apprenants. Chaque achat valorise leur travail et soutient leur formation.</p>
+  <div class="bts" id="btGrid"></div>
+  <div class="empty2" id="btEmpty"><p data-t="bt_e">La boutique ouvrira avec les premières productions de nos apprenants.</p></div>
+  <div class="cart" id="panier" hidden>
+   <h3 data-t="bt_ch">Votre panier</h3>
+   <ul id="cartList"></ul>
+   <div class="tot"><span data-t="bt_tt">Total indicatif</span><span id="cartTot"></span></div>
+   <div class="row2">
+    <label for="ctNom"><span data-t="bt_cu">Votre nom</span><input id="ctNom" autocomplete="name" maxlength="80"></label>
+    <label for="ctLieu"><span data-t="bt_cl">Ville et quartier</span><input id="ctLieu" autocomplete="address-level2" maxlength="120"></label>
+   </div>
+   <button type="button" class="go3" id="ctGo" data-t="bt_go">Commander sur WhatsApp</button>
+   <p class="tmsg" id="ctMsg" role="status" aria-live="polite"></p>
+   <small class="nt" data-t="bt_nt">Rien n'est payé en ligne. Après votre message, nous vous recontactons pour confirmer la disponibilité, la livraison ou le retrait, et le mode de paiement.</small>
+  </div>
+ </div>
+</section>
+<a class="cartfab" id="cartFab" href="#panier" hidden><span data-t="bt_fab">Panier</span> <b id="cartN">0</b></a>
 
 <section class="band temb" id="temoignages">
  <div class="wrap">
@@ -464,7 +486,7 @@
 <footer class="band">
  <div class="wrap">
   <div><b style="color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px;font:800 1.2rem 'Baloo 2',sans-serif"><img src="assets/afiph-embleme.png" alt="" width="52" height="52"><span class="cfg-nom" data-t="name">AFIPH</span></b><span data-t="ft">Association pour la formation et l'insertion des personnes handicapées. Association à but non lucratif en cours de création, selon la loi n° 90/053 du 19 décembre 1990 (Cameroun).</span></div>
-  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#realisations" data-t="n19">Réalisations</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#entreprises" data-t="n18">Entreprises</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
+  <div><a href="#mission" data-t="n1">Mission</a> · <a href="#programmes" data-t="n3">Programmes</a> · <a href="#actualites" data-t="n10">Actualités</a> · <a href="#evenements" data-t="n13">Événements</a> · <a href="#galerie" data-t="n5">Photos</a> · <a href="#videos" data-t="n14">Vidéos</a> · <a href="#realisations" data-t="n19">Réalisations</a> · <a href="#boutique" data-t="n20">Boutique</a> · <a href="#temoignages" data-t="n11">Témoignages</a> · <a href="#equipe" data-t="n8">Équipe</a> · <a href="#partenaires" data-t="n9">Partenaires</a> · <a href="#entreprises" data-t="n18">Entreprises</a> · <a href="#soutenir" data-t="n6">Nous soutenir</a> · <a href="#adhesion" data-t="n17">Adhérer</a> · <a href="#dons" data-t="d_btn">Faire un don</a> · <a href="#faq" data-t="n12">FAQ</a> · <a href="#lettre" data-t="n16">Lettre d'info</a> · <a href="#reseaux" data-t="n15">Suivez-nous</a> · <a href="#contact" data-t="n7">Contact</a><div class="fsoc" id="footSoc"></div></div>
  </div>
 </footer>
 
@@ -472,6 +494,7 @@
 <script src="photos/galerie.js"></script>
 <script src="actualites/actualites.js"></script>
 <script src="evenements/evenements.js"></script>
+<script src="boutique/boutique.js"></script>
 <script src="realisations/realisations.js"></script>
 <script src="videos/videos.js"></script>
 <script src="lettres/lettres.js"></script>
