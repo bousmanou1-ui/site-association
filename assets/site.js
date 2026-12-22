@@ -5,6 +5,10 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n16:'Newsletter',nl_h:'Newsletter',nl_l:'Regular news from AFIPH: training, events, needs and thanks. Get it on WhatsApp or read it here.',
+ nl_sh:'Get the newsletter',nl_sn:'Your name (optional)',nl_sl:'Newsletter language',nl_fr:'French',nl_en:'English',nl_pv:'Your number is only used to send you the newsletter. To unsubscribe, reply "STOP".',
+ nl_ah:'Past issues',nl_e:'The first newsletter will be published soon.',
+ nl_a:'Publish a newsletter',nl_ap:'A newsletter published here stays readable by everyone. To send it, tap "Copy text" under it and paste it into your WhatsApp channel or groups, or into an email.',nl_n:'Issue number',nl_ia:'Sign-ups',nl_iw:'WhatsApp number that receives sign-ups',
  n15:'Follow us',so_h:'Follow us',so_l:'Find AFIPH on social media to follow our training sessions, workshops and meetings day by day.',so_e:'AFIPH\'s social media pages will be listed here soon.',
  so_sh:'Spread the word about AFIPH:',so_sw:'Share on WhatsApp',so_sf:'Share on Facebook',so_sc:'Copy the website address',
  so_a:'Your page addresses',so_ap:'Paste the full address of each AFIPH page (copied from the app: "Share", then "Copy link"). Leave a network blank if you are not on it: it will not be shown.',
@@ -66,6 +70,11 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ nlWa:['S\'inscrire par WhatsApp','Sign up on WhatsApp'],nlCh:['Rejoindre la chaîne WhatsApp','Join the WhatsApp channel'],nlMl:['S\'inscrire par courriel','Sign up by email'],
+ nlSoon:['Les inscriptions ouvriront très bientôt. En attendant, suivez nos actualités sur ce site.','Sign-ups will open very soon. In the meantime, follow our news on this website.'],
+ nlReq:['Bonjour AFIPH, je souhaite recevoir votre lettre d\'information','Hello AFIPH, I would like to receive your newsletter'],nlIn:[' en ',' in '],nlLangs:{fr:['français','French'],en:['anglais','English']},nlName:['Nom : ','Name: '],
+ nlOpened:['WhatsApp s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.','WhatsApp opens with your request: just send it.'],
+ nlSubj:['Inscription à la lettre d\'information','Newsletter sign-up'],nlNo:['N° ','No. '],nlCopy:['Copier le texte','Copy text'],nlCopied:['Texte copié','Text copied'],nlShare:['Transférer sur WhatsApp','Forward on WhatsApp'],nlCfgOk:['Numéro enregistré.','Number saved.'],
  soFollow:['Suivre l\'AFIPH','Follow AFIPH'],soJoin:['Rejoindre la chaîne','Join the channel'],soWatch:['Voir nos vidéos','Watch our videos'],soSaved:['Adresses enregistrées.','Addresses saved.'],
  soCopied:['Adresse copiée','Address copied'],soMsg:['Découvrez l\'AFIPH, Association pour la formation et l\'insertion des personnes handicapées : ','Discover AFIPH, the Association for the Training and Inclusion of People with Disabilities: '],
  vWatch:['Regarder sur ','Watch on '],vPlay:['Lire la vidéo : ','Play video: '],vSite:['le site d\'origine','the original site'],
@@ -367,6 +376,32 @@ redraws.push(renderSoc);
 $('shCp').addEventListener('click',async()=>{const b=$('shCp');try{await navigator.clipboard.writeText(SITE_URL);b.textContent=t(M.soCopied);setTimeout(()=>{b.textContent=t(['Copier l\'adresse du site','Copy the website address'])},2500)}catch(_){b.textContent=SITE_URL}});
 
 SOC=(C.reseaux&&typeof C.reseaux==='object')?C.reseaux:{};
+
+/* ---------- Lettre d'information ---------- */
+let NLCFG={};
+const nlWa=()=>waNum(C.whatsapp),nlCh=()=>{const u=(C.reseaux||{}).whatsapp;return /^https:\/\//i.test(u||'')?u:''},nlMail=()=>(has(C.courriel)?C.courriel.trim():'');
+function nlReqText(){const lg=$('nlLang').value==='en'?'en':'fr',n=$('nlNomS').value.trim();return t(M.nlReq)+t(M.nlIn)+t(M.nlLangs[lg])+'.'+(n?'\n'+t(M.nlName)+n:'')}
+function renderNlSub(){
+ const w=nlWa(),c=nlCh(),m=nlMail();let h='';
+ if(w)h+=`<a class="wa3" id="nlWaBtn" href="#" target="_blank" rel="noopener">${esc(t(M.nlWa))}</a>`;
+ if(c)h+=`<a class="ch" href="${esc(c)}" target="_blank" rel="noopener">${esc(t(M.nlCh))}</a>`;
+ if(m)h+=`<a class="ml" id="nlMlBtn" href="#">${esc(t(M.nlMl))}</a>`;
+ $('nlBtns').innerHTML=h;$('nlSubMsg').textContent=h?'':t(M.nlSoon);upNlLinks();
+}
+function upNlLinks(){const w=nlWa(),m=nlMail(),a=$('nlWaBtn'),b=$('nlMlBtn');if(a&&w)a.href='https://wa.me/'+w+'?text='+encodeURIComponent(nlReqText());if(b&&m)b.href='mailto:'+encodeURIComponent(m)+'?subject='+encodeURIComponent(t(M.nlSubj))+'&body='+encodeURIComponent(nlReqText())}
+['nlNomS','nlLang'].forEach(id=>$(id).addEventListener('input',upNlLinks));
+$('nlBtns').addEventListener('click',e=>{if(e.target.closest('#nlWaBtn'))$('nlSubMsg').textContent=t(M.nlOpened)});
+redraws.push(renderNlSub);
+const nlText=p=>{const ti=(L==='en'?(p.title||p.titre):(p.titre||p.title))||'',tx=(L==='en'?(p.text||p.texte):(p.texte||p.text))||'';return {ti,tx}};
+const nlHTML=(p,i,img,ed)=>{const {ti,tx}=nlText(p);
+ return `<details class="let" data-i="${i}"><summary><small>${p.numero?esc(t(M.nlNo)+p.numero)+' · ':''}${esc(fmtDate(p.date))}</small><b>${esc(ti)}</b></summary><div class="body">${esc(tx)}</div><div class="acts"><button type="button" data-cp="${i}">${esc(t(M.nlCopy))}</button><a href="https://wa.me/?text=${encodeURIComponent(('*'+ti+'*\n\n'+tx).slice(0,3500))}" target="_blank" rel="noopener">${esc(t(M.nlShare))}</a></div>${ed||''}</details>`};
+const nlSort=a=>a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||((+y.numero||0)-(+x.numero||0)));
+let NLSHOWN=[];
+$('nlList').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const p=NLSHOWN[+b.dataset.cp];if(!p)return;const {ti,tx}=nlText(p);try{await navigator.clipboard.writeText(ti+'\n\n'+tx);b.textContent=t(M.nlCopied);setTimeout(()=>{b.textContent=t(M.nlCopy)},2500)}catch(_){}});
+
+/* ---------- Lettre d'information : lettres/lettres.js ---------- */
+const NL=nlSort((Array.isArray(window.LETTRES)?window.LETTRES:[]).filter(p=>p&&(p.titre||p.title)));
+redraws.push(()=>{NLSHOWN=NL;$('nlList').innerHTML=NL.map((p,i)=>nlHTML(p,i)).join('');$('nlEmpty').hidden=NL.length>0});
 
 /* Langue de départ */
 let start='fr';

@@ -94,7 +94,15 @@ WhatsApp, YouTube, TikTok, Instagram, LinkedIn, X). Seuls les réseaux remplis s
 « Suivez-nous » et en bas de page. Une fois le site en ligne, mettez son adresse dans `adresse_site` : c'est
 elle que partagent les boutons « Partager sur WhatsApp / Facebook ».
 
-## 6. Mettre le site en ligne
+## 6. Lettre d'information
+
+- **Inscriptions :** le bouton « S'inscrire par WhatsApp » envoie la demande au numéro `whatsapp` de `config.js`
+  (et « S'inscrire par courriel » à l'adresse `courriel`, si elle est remplie). Si `reseaux.whatsapp` contient
+  l'adresse d'une chaîne WhatsApp, un bouton « Rejoindre la chaîne » s'ajoute.
+- **Envoi :** collez le texte de la lettre dans votre chaîne ou vos listes de diffusion WhatsApp, ou dans un courriel.
+- **Archive :** ajoutez chaque lettre parue dans `lettres/lettres.js` pour qu'elle reste lisible sur le site.
+
+## 7. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 

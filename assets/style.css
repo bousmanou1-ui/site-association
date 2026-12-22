@@ -282,3 +282,27 @@ a.pt:hover{border-color:var(--ind2)}
 .socb .empty2{border-color:rgba(255,255,255,.3);color:#fff}
 .socb .admin2{color:var(--ink)}
 .fsoc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+/* Lettre d'information */
+.nlb{background:var(--panel)}
+.nlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;margin-top:28px;align-items:start}
+.nlsub{background:var(--ind);color:#fff;border-radius:24px;padding:26px 24px;display:grid;gap:14px}
+.nlsub h3{margin:0;color:#fff}
+.nlsub p{margin:0;opacity:.9}
+.nlsub label{display:grid;gap:6px;font-weight:700}
+.nlsub input,.nlsub select{min-height:48px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:#fff;color:#141a3a;font:16px "Atkinson Hyperlegible",sans-serif;padding:0 14px}
+.nlsub .bt{display:flex;flex-wrap:wrap;gap:10px}
+.nlsub .bt a,.nlsub .bt button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;border:0;font:700 1rem "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer}
+.nlsub .wa3{background:#1f8f4e;color:#fff}.nlsub .ch{background:var(--red);color:#141a3a}.nlsub .ml{background:#fff;color:var(--ind)}
+.nlsub small{opacity:.85}
+.nlsub .tmsg{color:#fff}
+.lets{display:grid;gap:14px}
+.lets h3{margin:0}
+.let{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.let summary{list-style:none;cursor:pointer;display:grid;gap:2px;padding:16px 20px;min-height:44px}
+.let summary::-webkit-details-marker{display:none}
+.let summary b{font-size:1.08rem}
+.let summary small{color:var(--teal);font-weight:700}
+.let .body{padding:0 20px 18px;white-space:pre-line;color:var(--ink)}
+.let .acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 18px}
+.let .acts a,.let .acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .95rem "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer}
+.let .ed2{padding:0 20px 18px}
