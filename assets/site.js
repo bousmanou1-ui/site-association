@@ -5,6 +5,9 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Textes anglais (le français est dans le HTML) ---------- */
 const EN={
+ n15:'Follow us',so_h:'Follow us',so_l:'Find AFIPH on social media to follow our training sessions, workshops and meetings day by day.',so_e:'AFIPH\'s social media pages will be listed here soon.',
+ so_sh:'Spread the word about AFIPH:',so_sw:'Share on WhatsApp',so_sf:'Share on Facebook',so_sc:'Copy the website address',
+ so_a:'Your page addresses',so_ap:'Paste the full address of each AFIPH page (copied from the app: "Share", then "Copy link"). Leave a network blank if you are not on it: it will not be shown.',
  n14:'Videos',vd_h:'Our videos',vd_l:'Training sessions, workshops and highlights from AFIPH, on video.',vd_e:'Our first videos will be published here soon.',vd_n:'Videos use mobile data: they only load when you press play.',
  vd_a:'Add a video',vd_ap:'Two options: upload a short video (MP4, under 32 MB, about 1 to 3 minutes), or paste the link of a video already published on YouTube or Facebook, which takes up no space. Ask for the consent of the people filmed.',vd_f:'Video file',vd_u:'… or YouTube / Facebook link',vd_df:'Caption in French (optional)',vd_de:'Caption in English (optional)',
  n13:'Events',ev_hd:'Upcoming events',ev_ld:'Training sessions, workshops, meetings and awareness days: come and meet us.',ev_e:'No events have been announced yet. Check back soon, or follow our news.',
@@ -63,6 +66,8 @@ const EN={
 };
 /* Messages produits par le script, dans les deux langues */
 const M={
+ soFollow:['Suivre l\'AFIPH','Follow AFIPH'],soJoin:['Rejoindre la chaîne','Join the channel'],soWatch:['Voir nos vidéos','Watch our videos'],soSaved:['Adresses enregistrées.','Addresses saved.'],
+ soCopied:['Adresse copiée','Address copied'],soMsg:['Découvrez l\'AFIPH, Association pour la formation et l\'insertion des personnes handicapées : ','Discover AFIPH, the Association for the Training and Inclusion of People with Disabilities: '],
  vWatch:['Regarder sur ','Watch on '],vPlay:['Lire la vidéo : ','Play video: '],vSite:['le site d\'origine','the original site'],
  vNeed:['Choisissez un fichier vidéo ou collez un lien.','Choose a video file or paste a link.'],vBig:['Cette vidéo dépasse 32 Mo. Raccourcissez-la, ou publiez-la sur YouTube et collez le lien.','This video is over 32 MB. Shorten it, or publish it on YouTube and paste the link.'],
  vType:['Ce fichier n\'est pas une vidéo.','This file is not a video.'],
@@ -344,6 +349,24 @@ const vidNote=n=>{$('vidNote').hidden=!n};
 /* ---------- Galerie vidéo : liste dans videos/videos.js ---------- */
 const VD=(Array.isArray(window.VIDEOS)?window.VIDEOS:[]).filter(p=>p&&(p.titre||p.title)&&(p.fichier||p.lien));
 redraws.push(()=>{$('vidGrid').innerHTML=VD.map(p=>vidHTML(p,p.fichier?fileSrc('videos',p.fichier):'')).join('');$('vidEmpty').hidden=VD.length>0;vidNote(VD.length)});
+
+/* ---------- Réseaux sociaux ---------- */
+const NETS=[['facebook','Facebook','#1877f2'],['whatsapp','WhatsApp','#1f8f4e'],['youtube','YouTube','#e00000'],['tiktok','TikTok','#111111'],['instagram','Instagram','#c13584'],['linkedin','LinkedIn','#0a66c2'],['x','X','#111111']];
+const NGLYPH={facebook:'f',whatsapp:'W',youtube:'\u25B6',tiktok:'T',instagram:'IG',linkedin:'in',x:'X'};
+let SOC={};
+const SITE_URL=(C.adresse_site||location.href.split('#')[0]);
+function renderSoc(){
+ const l=NETS.filter(([k])=>/^https:\/\//i.test(SOC[k]||''));
+ $('socGrid').innerHTML=l.map(([k,n,c])=>`<a class="so" href="${esc(SOC[k])}" target="_blank" rel="noopener"><i style="background:${c}" aria-hidden="true">${NGLYPH[k]}</i><span><b>${n}</b><small>${esc(t(k==='whatsapp'?M.soJoin:k==='youtube'?M.soWatch:M.soFollow))}</small></span></a>`).join('');
+ $('socEmpty').hidden=l.length>0;
+ const f=$('footSoc');if(f)f.innerHTML=l.map(([k,n])=>`<a href="${esc(SOC[k])}" target="_blank" rel="noopener">${n}</a>`).join('');
+ $('shWa').href='https://wa.me/?text='+encodeURIComponent(t(M.soMsg)+SITE_URL);
+ $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE_URL);
+}
+redraws.push(renderSoc);
+$('shCp').addEventListener('click',async()=>{const b=$('shCp');try{await navigator.clipboard.writeText(SITE_URL);b.textContent=t(M.soCopied);setTimeout(()=>{b.textContent=t(['Copier l\'adresse du site','Copy the website address'])},2500)}catch(_){b.textContent=SITE_URL}});
+
+SOC=(C.reseaux&&typeof C.reseaux==='object')?C.reseaux:{};
 
 /* Langue de départ */
 let start='fr';

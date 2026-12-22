@@ -17,5 +17,19 @@ window.SITE = {
   dons_orange: "",
   dons_orange_nom: "",
   dons_mtn: "",
-  dons_mtn_nom: ""
+  dons_mtn_nom: "",
+
+  /* ADRESSE DU SITE, pour les boutons « Partager » (ex. "https://www.afiph.cm"). Vide = adresse de la page ouverte. */
+  adresse_site: "",
+
+  /* RÉSEAUX SOCIAUX : adresse complète de chaque page (commence par https://). Laissez "" si vous n'y êtes pas. */
+  reseaux: {
+    facebook: "",
+    whatsapp: "",
+    youtube: "",
+    tiktok: "",
+    instagram: "",
+    linkedin: "",
+    x: ""
+  }
 };

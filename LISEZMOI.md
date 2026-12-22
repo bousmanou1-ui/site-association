@@ -87,7 +87,14 @@ Dans `config.js`, remplissez `dons_orange`, `dons_mtn` (les numéros) et `dons_o
 l'association. Le bouton « Envoyer sur WhatsApp » utilise le numéro `whatsapp`. Tant qu'un numéro est vide,
 la carte affiche « Numéro bientôt disponible ».
 
-## 5. Mettre le site en ligne
+## 5. Réseaux sociaux et partage
+
+Dans `config.js`, remplissez `reseaux` avec l'adresse complète de chaque page de l'AFIPH (Facebook, chaîne
+WhatsApp, YouTube, TikTok, Instagram, LinkedIn, X). Seuls les réseaux remplis s'affichent, dans la section
+« Suivez-nous » et en bas de page. Une fois le site en ligne, mettez son adresse dans `adresse_site` : c'est
+elle que partagent les boutons « Partager sur WhatsApp / Facebook ».
+
+## 6. Mettre le site en ligne
 
 Choisissez **une** de ces solutions.
 
