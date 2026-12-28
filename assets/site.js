@@ -16,7 +16,7 @@ const EN={
  n18:'Companies',bz_h:'Companies: become partners for inclusion',bz_l:'AFIPH, which is being set up, is building its first partnerships. Your company can help it train people with disabilities in sought-after trades and open the doors to employment for them.',
  bz_ap:'Host apprentices and trainees',bz_apd:'Open your workshops or offices for hands-on training, supervised together with us.',
  bz_re:'Recruit',bz_red:'Offer jobs to trained people, with our support to adapt the workstation if needed.',
- bz_fi:'Provide financial support',bz_fid:"Fund a workshop, a trade, learners' grants or the fitting-out of the centre.",
+ bz_fi:'Provide financial support',bz_fid:'Fund a workshop, a course, learners\' grants or the fitting-out of the training school.',
  bz_ma:'Donate equipment',bz_mad:'Machines, tools, computers, furniture: your equipment can fit out our workshops.',
  bz_co:'Share your expertise',bz_cod:"Your staff run a workshop, mentor our learners or support the association's management.",
  bz_se:"Raise your teams' awareness",bz_sed:"Let's organise a session on disability and inclusion at work together.",
@@ -24,7 +24,7 @@ const EN={
  bz_fh:'Propose a partnership',bz_fe:'Company *',bz_fs:'Business sector',bz_fn:'Your name and position *',bz_ft:'Phone or WhatsApp *',bz_fv:'Town',bz_fk:'What interests you',bz_fm:'Your message (optional)',bz_pv:'Your information is only used to follow up on your proposal.',
  bz_ad:'Partnership settings',bz_aw:'WhatsApp number that receives proposals',bz_an:'Blank: the website uses the membership, newsletter or donation number.',
  n17:'Join',ad_h:'Become a member',ad_l:'AFIPH is being set up: now is the time to join its first members and launch the first training workshops with us.',
- ad_w1:'Take real action',ad_w1d:'Take part in the association\'s decisions and projects.',ad_w2:'Join a network',ad_w2d:'Meet families, professionals and people committed to inclusion.',ad_w3:'Be the first to know',ad_w3d:'Follow the training sessions, workshops and the centre\'s progress closely.',
+ ad_w1:'Take real action',ad_w1d:'Take part in the association\'s decisions and projects.',ad_w2:'Join a network',ad_w2d:'Meet families, professionals and people committed to inclusion.',ad_w3:'Be the first to know',ad_w3d:'Follow the workshops and the training school\'s progress closely.',
  ad_sh:'How to join',ad_s1:'Send your request using the form.',ad_s2:'We get back to you to introduce the association and its statutes.',ad_s3:'Your membership is recorded according to the rules set out in the statutes.',
  ad_fh:'Membership request',ad_fn:'Full name *',ad_ft:'Phone or WhatsApp *',ad_fv:'Town',ad_fp:'You are',ad_p1:'A person with a disability',ad_p2:'A parent or relative',ad_p3:'A professional (health, education, training…)',ad_p4:'A volunteer or supporter',ad_p5:'Other',ad_fm:'A few words on your motivation (optional)',ad_pv:'Your information is only used to process your membership request.',
  ad_a:'Membership settings',ad_ap:'Leave the fee blank until it is set: the website will say it will be given when people apply.',ad_cf:'Fee, in French (e.g. "5 000 FCFA par an")',ad_ce:'Fee, in English',ad_cw:'WhatsApp number that receives requests',
@@ -69,15 +69,15 @@ const EN={
  factsl:'The association at a glance',
  f1t:'Being set up',f1:'Association being registered under Cameroon\'s Law No. 90/053 on freedom of association.',
  f2t:'5 groups',f2:'Deaf, hard of hearing, blind, visually impaired people and people with reduced mobility.',
- f3t:'MINEFOP centre',f3:'A vocational training centre, in preparation, for which approval will be sought.',
+ f3t:'Training school',f3:'An adapted training school, in preparation, for which MINEFOP approval will be sought.',
  f4t:'Non-profit',f4:'All resources go to training and inclusion activities.',
  m_h:'Our mission: independence through training',
  m_l:'In Cameroon, many people with disabilities have no training and no income, for lack of suitable places. We want to change that, with them and with their families.',
- m_p:'AFIPH works for the vocational training, apprenticeship and socio-economic inclusion of people with disabilities. It will first offer training workshops and, in the longer term, is preparing a vocational training centre adapted to each disability. It also promotes inclusive education for children with disabilities or in vulnerable situations.',
+ m_p:'AFIPH works for the vocational training, apprenticeship and socio-economic inclusion of people with disabilities. It will start with training workshops, then open a training school adapted to each disability, which will run alongside the workshops. It also promotes inclusive education for children with disabilities or in vulnerable situations.',
  p_h:'The people we support',
- s_h:'Our programmes, from training to work',s_l:'A complete pathway, which each person follows at their own pace.',
- c_h:'Our workshops, then a training centre',
- c_p:'To begin with, as soon as the association is established, we will offer training workshops adapted to each disability. In the longer term, we want to create a vocational training centre, for which we will seek approval from the Ministry of Employment and Vocational Training (MINEFOP). Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
+ s_h:'Our programmes: workshops and a training school',s_l:'In time, AFIPH will run two activities side by side: training workshops and a training school. The school has not yet been set up, so we are starting with the workshops.',
+ c_h:'Workshops first, then the training school',
+ c_p:'We are starting with training workshops, as soon as the association is established. We also want to open a training school, which will run alongside the workshops and will be subject to an approval application to the Ministry of Employment and Vocational Training (MINEFOP). Nothing has been committed for the school yet. Accessible premises, sign language interpreters, braille and large-print materials, small groups: everything is designed so that disability is no longer a barrier to learning.',
  c_f:'Workshop examples',c_n:'Example topics: the programme will be chosen with the participants, according to their needs and wishes.',c_r:'Where are we now?',
  g_h:'Our training and workshops in pictures',g_l:'Learners at work, workshops and training sessions of the association.',
  g_fl:'Filter photos',g_all:'All',g_for:'Training',g_ate:'Workshops',
@@ -165,10 +165,10 @@ const publics=[
  ['child',['Enfants handicapés ou vulnérables','Children with disabilities or in vulnerable situations'],['Accompagnement des familles et des écoles pour une scolarité inclusive.','Support for families and schools towards inclusive schooling.']]
 ];
 const steps=[
- [['Accueil et orientation','Welcome and guidance'],['Un entretien pour connaître la personne, son handicap, ses envies et ses capacités, puis le choix d\'un métier.','An interview to get to know the person, their disability, their wishes and abilities, then the choice of a trade.']],
- [['Formation professionnelle','Vocational training'],['Des formations pratiques aux métiers, avec des méthodes et du matériel adaptés à chaque handicap.','Hands-on training in trades, with methods and equipment adapted to each disability.']],
- [['Apprentissage en entreprise','Apprenticeship in the workplace'],['Des stages et de l\'apprentissage chez des artisans et des entreprises partenaires.','Internships and apprenticeships with partner craftspeople and companies.']],
- [['Insertion socio-économique','Socio-economic inclusion'],['Aide à la recherche d\'emploi, à la création d\'activité génératrice de revenus et suivi après la formation.','Help with finding a job or starting an income-generating activity, and follow-up after training.']],
+ [['Accueil et écoute','Welcome and listening'],['Chaque personne est reçue pour parler de son handicap, de ses besoins et de ce qu\'elle aimerait apprendre.','Each person is welcomed to talk about their disability, their needs and what they would like to learn.']],
+ [['Ateliers de formation : pour commencer','Training workshops: where we start'],['Dès la création de l\'association : des séances pour apprendre (braille, langue des signes, lecture et calcul, téléphone adapté…), adaptées à chaque handicap.','As soon as the association is established: learning sessions (braille, sign language, reading and numeracy, adapted phones…), adapted to each disability.']],
+ [['École de formation : à créer','Training school: to be set up'],['Une école de formation adaptée, qui fonctionnera en même temps que les ateliers. Elle fera l\'objet d\'une demande d\'agrément auprès du MINEFOP, qui n\'est pas encore introduite.','An adapted training school, which will run alongside the workshops. It will require MINEFOP approval, which has not yet been applied for.']],
+ [['Accompagnement vers l\'autonomie','Support towards independence'],['Un suivi de chaque participant après sa formation, et un appui pour trouver un emploi ou lancer une activité génératrice de revenus.','Follow-up for each participant after their training, and help to find a job or start an income-generating activity.']],
  [['Éducation inclusive','Inclusive education'],['Sensibilisation des familles et des enseignants, et soutien à la scolarisation des enfants handicapés ou vulnérables.','Awareness-raising for families and teachers, and support for the schooling of children with disabilities or in vulnerable situations.']]
 ];
 const trades=[['Lire et écrire en braille','Reading and writing braille'],['Langue des signes, pour les personnes sourdes et leurs proches','Sign language, for deaf people and their families'],['Lecture, écriture et calcul','Reading, writing and numeracy'],['Utiliser un téléphone et un ordinateur adaptés','Using an adapted phone and computer'],['Se déplacer en autonomie avec une canne blanche','Getting around independently with a white cane'],['Gérer son argent et le mobile money','Managing money and mobile money'],['Connaître ses droits','Knowing your rights'],['Prendre confiance et prendre la parole','Building confidence and speaking up']];
@@ -176,7 +176,7 @@ const road=[
  ['now',['Création de l\'association','Setting up the association'],['Déclaration en préfecture selon la loi n° 90/053 : démarches en cours.','Registration at the prefecture under Law No. 90/053: in progress.']],
  ['',['Premiers ateliers de formation','First training workshops'],['Dès la création de l\'association : des ateliers adaptés à chaque handicap.','As soon as the association is established: workshops adapted to each disability.']],
  ['',['Recherche de partenaires et de financements','Looking for partners and funding'],['Réponse aux appels à projets, rencontres avec les bailleurs et les entreprises.','Answering calls for proposals, meeting donors and companies.']],
- ['',['À plus long terme : le centre de formation','In the longer term: the training centre'],['Demande d\'agrément MINEFOP, locaux accessibles et équipement adapté.','MINEFOP approval application, accessible premises and adapted equipment.']]
+ ['',['Ensuite : l\'école de formation','Next: the training school'],['Demande d\'agrément MINEFOP, locaux accessibles et équipement adapté, en parallèle des ateliers.','MINEFOP approval application, accessible premises and adapted equipment, alongside the workshops.']]
 ];
 const help=[
  [['Bailleurs de fonds','Donors and funders'],['Financez un programme, l\'équipement d\'un atelier ou les bourses des apprenants. Nous rendons compte de chaque franc reçu.','Fund a programme, a workshop\'s equipment or learners\' grants. We account for every franc received.']],
