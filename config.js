@@ -14,8 +14,8 @@ window.SITE = {
 
   /* DONS : numéros Orange Money et MTN Mobile Money, de préférence au nom de l'association.
      « nom » = le nom que le donateur voit s'afficher avant de valider. */
-  dons_orange: "",
-  dons_orange_nom: "",
+  dons_orange: "693714263",
+  dons_orange_nom: "ousmanou bouba",
   dons_mtn: "",
   dons_mtn_nom: "",
 
